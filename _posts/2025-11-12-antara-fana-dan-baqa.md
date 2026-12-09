@@ -1,7 +1,7 @@
 ---
 title: "Antara Fana dan Baqa"
 date: 2025-11-12 05:14:36
-kategori: "Puisi"
+kategori: "Edukasi"
 ---
 
 Menikah, belum tentu menyatu dalam kasih.

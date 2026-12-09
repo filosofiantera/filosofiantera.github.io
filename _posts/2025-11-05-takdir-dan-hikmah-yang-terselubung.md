@@ -1,7 +1,7 @@
 ---
 title: "Takdir dan Hikmah yang Terselubung"
 date: 2025-11-05 09:48:00
-kategori: "Puisi"
+kategori: "Edukasi"
 ---
 
 Harapan yang kita layangkan setinggi langit sering kali jatuh ke bumi tanpa sayap.
