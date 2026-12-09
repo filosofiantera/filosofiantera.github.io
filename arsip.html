@@ -1,0 +1,27 @@
+---
+layout: page
+title: Arsip
+permalink: /arsip/
+---
+{%- assign kats = site.posts | map: "kategori" | compact | uniq | sort -%}
+{%- if site.posts.size == 0 -%}
+<p class="page-x">Belum ada tulisan yang terbit.</p>
+{%- else -%}
+<p class="page-x" id="arsip-n" data-total="{{ site.posts.size }} tulisan{% if kats.size > 1 %} dalam {{ kats.size }} rubrik{% endif %}.">{{ site.posts.size }} tulisan{% if kats.size > 1 %} dalam {{ kats.size }} rubrik{% endif %}.</p>
+{%- if kats.size > 1 -%}
+<nav class="chips" aria-label="Rubrik">
+  <a href="#semua" data-chip="">Semua</a>
+  {%- for k in kats -%}<a href="#{{ k | slugify }}" data-chip="{{ k | slugify }}" data-name="{{ k | escape }}">{{ k | escape }}</a>{%- endfor -%}
+</nav>
+{%- endif -%}
+{%- for p in site.posts -%}
+{%- assign y = p.date | date: "%Y" -%}
+{%- if y != tahun -%}
+{%- unless forloop.first %}</ol></section>{% endunless %}
+<section class="yr-group"><h2 class="yr">{{ y }}</h2><ol class="rows">
+{%- assign tahun = y -%}
+{%- endif %}
+<li data-row="{{ p.kategori | slugify }}"><time datetime="{{ p.date | date_to_xmlschema }}">{% include tanggal.html d=p.date pendek=true %}</time><a class="t" href="{{ p.url | relative_url }}">{{ p.title | escape }}</a>{% if p.kategori %}<span class="kat">{{ p.kategori | escape }}</span>{% else %}<span></span>{% endif %}</li>
+{%- if forloop.last %}</ol></section>{% endif -%}
+{%- endfor -%}
+{%- endif -%}

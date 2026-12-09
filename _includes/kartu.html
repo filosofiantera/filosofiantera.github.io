@@ -1,0 +1,6 @@
+<article class="card">
+  <a class="card-art" href="{{ include.p.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="art" data-seed="{{ include.p.title | escape }}" data-k="{{ include.p.kategori | escape }}"{% include warna.html k=include.p.kategori %}></span></a>
+  <h3 class="card-t"><a href="{{ include.p.url | relative_url }}">{{ include.p.title | escape }}</a></h3>
+  <p class="card-x">{{ include.p.ringkasan | default: include.p.excerpt | strip_html | truncatewords: 26 }}</p>
+  <p class="meta">{% if include.p.kategori %}<a class="kat" href="{{ '/arsip/' | relative_url }}#{{ include.p.kategori | slugify }}">{{ include.p.kategori | escape }}</a>{% endif %}<time datetime="{{ include.p.date | date_to_xmlschema }}">{% include tanggal.html d=include.p.date pendek=true %}</time></p>
+</article>

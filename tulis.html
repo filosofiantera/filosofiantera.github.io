@@ -1,0 +1,33 @@
+---
+layout: page
+title: Tulis
+permalink: /tulis/
+noindex: true
+sitemap: false
+---
+<p class="page-x">Alat bantu menulis untukmu. Isi judulnya, lalu kamu dibawa ke editor GitHub dengan format yang sudah siap. Hanya akun pemilik web yang bisa menyimpan tulisan.</p>
+<form class="tulis" id="tulis" data-repo="{{ site.github.repository_nwo }}" data-branch="{{ site.github.source.branch | default: 'main' }}" novalidate>
+  <label for="t-judul">Judul<input id="t-judul" autocomplete="off" maxlength="160"></label>
+  <div class="two">
+    <label for="t-kat">Rubrik<input id="t-kat" list="t-kats" maxlength="40" placeholder="Esai, Cerpen, Puisi" autocomplete="off"></label>
+    <label for="t-tgl">Tanggal<input id="t-tgl" type="date"></label>
+  </div>
+  <datalist id="t-kats">{% assign kats = site.posts | map: "kategori" | compact | uniq | sort %}{% for k in kats %}<option value="{{ k | escape }}"></option>{% endfor %}</datalist>
+  <label for="t-ring">Ringkasan <span>opsional, 1-2 kalimat yang tampil di bawah judul</span><textarea id="t-ring" rows="2" maxlength="300"></textarea></label>
+  <div class="tulis-go"><button type="submit" class="btn">Buka editor di GitHub</button><p class="hint" id="t-file" role="status"></p></div>
+</form>
+<div class="howto">
+  <h2>Setelah editor terbuka</h2>
+  <ol>
+    <li>Tulis isi tulisanmu di bawah garis <code>---</code> yang kedua. Bagian di atasnya jangan dihapus.</li>
+    <li>Klik <b>Preview</b> kalau mau lihat hasilnya dulu.</li>
+    <li>Klik <b>Commit changes</b>. Tulisan tampil di web dalam 1-2 menit.</li>
+  </ol>
+  <h2>Format</h2>
+  <ul>
+    <li>Baris kosong memisahkan paragraf. Baris baru tetap jadi baris baru, jadi bait puisi aman.</li>
+    <li><code>**tebal**</code>, <code>*miring*</code>, <code>## Subjudul</code>, <code>&gt; kutipan</code>, dan <code>***</code> di baris sendiri untuk jeda adegan.</li>
+    <li>Tanggal di masa depan tidak langsung tampil.</li>
+  </ul>
+  {% if site.github.repository_nwo %}<p><a class="more" href="https://github.com/{{ site.github.repository_nwo }}/tree/{{ site.github.source.branch | default: 'main' }}/_posts">Ubah atau hapus tulisan lama</a></p>{% endif %}
+</div>

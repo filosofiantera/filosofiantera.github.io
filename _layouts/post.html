@@ -1,0 +1,44 @@
+---
+layout: default
+---
+{%- assign kata = content | strip_html | number_of_words -%}
+{%- assign menit = kata | divided_by: 200 | at_least: 1 -%}
+<div class="progress" aria-hidden="true"><span></span></div>
+<article class="post">
+  <header class="wrap post-h">
+    <h1 class="post-t">{{ page.title | escape }}</h1>
+    {% if page.ringkasan %}<p class="dek">{{ page.ringkasan | escape }}</p>{% endif %}
+    <div class="byline meta">
+      <span>Oleh <a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include tanggal.html d=page.date %}</time>
+      <span>{{ menit }} menit baca</span>
+      {% if page.kategori %}<a class="kat" href="{{ '/arsip/' | relative_url }}#{{ page.kategori | slugify }}">{{ page.kategori | escape }}</a>{% endif %}
+    </div>
+  </header>
+  <div class="wrap wide"><span class="art art-banner" data-seed="{{ page.title | escape }}" data-k="{{ page.kategori | escape }}"{% include warna.html k=page.kategori %}></span></div>
+  <div class="wrap prose{% if page.kategori == 'Puisi' or page.dropcap == false %} no-cap{% endif %}">
+{{ content }}
+  </div>
+  <footer class="wrap post-f">
+    {%- capture teks -%}{{ page.title }} {{ page.url | absolute_url }}{%- endcapture -%}
+    <div class="share">
+      <span>Bagikan</span>
+      <a href="https://wa.me/?text={{ teks | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://x.com/intent/post?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">X</a>
+      <button type="button" data-copy>Salin tautan</button>
+    </div>
+    <div class="author">
+      <span class="mono" aria-hidden="true">{{ site.author | slice: 0 }}</span>
+      <div>
+        <h2><a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></h2>
+        {% if site.bio and site.bio != "" %}<p>{{ site.bio | escape }}</p>{% else %}<p>{{ site.tagline | escape }}</p>{% endif %}
+      </div>
+    </div>
+    {% if page.previous or page.next %}
+    <nav class="pn" aria-label="Tulisan lain">
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>Lebih baru</span>{{ page.next.title | escape }}</a>{% endif %}
+      {% if page.previous %}<a class="lama" href="{{ page.previous.url | relative_url }}"><span>Lebih lama</span>{{ page.previous.title | escape }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </footer>
+</article>

@@ -1,0 +1,36 @@
+# ============================================================
+#  PENGATURAN WEB
+#  Ubah bagian IDENTITAS sesuai dirimu, lalu klik "Commit changes".
+#  Web diperbarui sendiri dalam 1-2 menit.
+# ============================================================
+
+# --- IDENTITAS ---
+title: "Nama Kamu"                    # Nama besar di kepala web dan di tab browser
+author: "Nama Kamu"                   # Nama penulis di setiap tulisan
+tagline: "Esai, cerpen, dan puisi"    # Kalimat pendek di samping nama
+description: "Kumpulan esai, cerpen, dan puisi."   # Muncul di Google dan pratinjau tautan
+bio: ""                               # 1-3 kalimat tentang dirimu (halaman Tentang dan di bawah tiap tulisan)
+email: ""                             # contoh: nama@gmail.com (kosongkan kalau tidak mau ditampilkan)
+instagram: ""                         # username Instagram tanpa @
+x: ""                                 # username X/Twitter tanpa @
+
+# --- TEKNIS (biarkan saja) ---
+lang: id
+timezone: Asia/Jakarta
+permalink: /:year/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true                     # baris baru tetap baris baru (aman untuk puisi)
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

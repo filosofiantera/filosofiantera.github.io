@@ -1,0 +1,7 @@
+{%- capture items -%}
+{% if site.email and site.email != "" %}<li><span>Email</span><a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></li>{% endif %}
+{% if site.instagram and site.instagram != "" %}<li><span>Instagram</span><a href="https://instagram.com/{{ site.instagram | escape }}">@{{ site.instagram | escape }}</a></li>{% endif %}
+{% if site.x and site.x != "" %}<li><span>X</span><a href="https://x.com/{{ site.x | escape }}">@{{ site.x | escape }}</a></li>{% endif %}
+{%- endcapture -%}
+{%- assign items_t = items | strip -%}
+{%- if items_t != "" -%}<ul class="kontak">{{ items }}</ul>{%- endif -%}

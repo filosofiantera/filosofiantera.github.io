@@ -1,0 +1,3 @@
+{%- comment -%} Gives each rubric its own cover ink, in order of first use, so colours stay put when new rubrics appear. {%- endcomment -%}
+{%- assign urutan_kat = site.posts | reverse | map: "kategori" | compact | uniq -%}
+{%- for k in urutan_kat -%}{%- if k == include.k %} data-c="{{ forloop.index0 }}"{% endif -%}{%- endfor -%}

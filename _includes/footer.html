@@ -1,0 +1,17 @@
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-id">
+      <a class="foot-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      {% if site.tagline %}<p>{{ site.tagline | escape }}</p>{% endif %}
+    </div>
+    <nav class="foot-nav" aria-label="Tautan">
+      <a href="{{ '/arsip/' | relative_url }}">Arsip</a>
+      <a href="{{ '/tentang/' | relative_url }}">Tentang</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      {% if site.instagram and site.instagram != "" %}<a href="https://instagram.com/{{ site.instagram | escape }}">Instagram</a>{% endif %}
+      {% if site.x and site.x != "" %}<a href="https://x.com/{{ site.x | escape }}">X</a>{% endif %}
+      {% if site.email and site.email != "" %}<a href="mailto:{{ site.email | escape }}">Email</a>{% endif %}
+    </nav>
+    <p class="copy">© {{ site.time | date: "%Y" }} {{ site.author | escape }}</p>
+  </div>
+</footer>

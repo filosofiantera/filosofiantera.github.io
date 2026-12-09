@@ -1,0 +1,61 @@
+# Blog tulisan: panduan pasang dan menulis
+
+Web ini jalan gratis di **GitHub Pages**. Alamatnya nanti: `https://USERNAME.github.io`
+(USERNAME = nama akun GitHub kamu). File ini tidak ikut tampil di web.
+
+## 1. Pasang (sekali saja, sekitar 10 menit)
+
+1. **Bikin akun GitHub** di https://github.com/signup.
+   Nama akun (username) jadi alamat webmu, jadi pilih yang rapi, misalnya `rakapratama`
+   untuk `rakapratama.github.io`. Pakai huruf kecil, angka, atau tanda minus.
+2. **Bikin repository baru**: klik **+** di kanan atas, lalu **New repository**.
+   - Repository name: `USERNAME.github.io` (ganti USERNAME dengan username kamu, persis sama).
+   - Pilih **Public**, lalu klik **Create repository**.
+3. **Upload file web**: di halaman repository yang masih kosong, klik **uploading an existing file**.
+   Buka folder ini di File Explorer, pilih semua isinya (Ctrl+A), lalu seret ke halaman GitHub.
+   Pastikan folder `_layouts`, `_includes`, dan `assets` ikut. Klik **Commit changes**.
+4. Tunggu 1-2 menit, lalu buka `https://USERNAME.github.io`.
+   Kalau belum muncul, buka **Settings**, lalu **Pages**: Source harus **Deploy from a branch**,
+   branch **main**, folder **/ (root)**.
+
+## 2. Pasang nama dan profilmu
+
+Di GitHub, buka file `_config.yml`, klik ikon pensil, lalu isi bagian IDENTITAS:
+`title` (nama besar di kepala web), `author`, `tagline`, `bio`, `email`, `instagram`, `x`.
+Klik **Commit changes**. Web berubah dalam 1-2 menit.
+
+Cerita lebih panjang tentang dirimu bisa ditulis di file `tentang.md`.
+
+## 3. Menulis
+
+**Cara cepat:** buka `https://USERNAME.github.io/tulis/` (simpan sebagai bookmark).
+Isi judul, rubrik, dan tanggal, lalu klik **Buka editor di GitHub**. Tulis isinya di bawah
+garis `---` yang kedua, lalu klik **Commit changes**.
+
+**Cara manual:** buka folder `_posts` di GitHub, klik **Add file**, lalu **Create new file**.
+Nama file harus berpola `TAHUN-BULAN-TANGGAL-judul-singkat.md`, misalnya
+`2026-12-10-kereta-pagi.md`. Isinya:
+
+```
+---
+title: "Kereta pagi"
+kategori: "Esai"
+ringkasan: "Satu-dua kalimat yang tampil di bawah judul (boleh dihapus)."
+---
+
+Isi tulisan di sini.
+```
+
+Contoh lengkap semua format ada di `_drafts/contoh-format-tulisan.md` (folder `_drafts` tidak tampil di web).
+
+**Format:** baris kosong memisahkan paragraf; baris baru tetap jadi baris baru (aman untuk puisi);
+`**tebal**`, `*miring*`, `## Subjudul`, `> kutipan`, dan `***` di baris sendiri untuk jeda adegan.
+Rubrik `Puisi` otomatis tidak memakai huruf awal besar.
+
+**Ubah atau hapus tulisan:** buka file-nya di folder `_posts`, klik ikon pensil untuk mengubah,
+atau menu titik tiga lalu **Delete file** untuk menghapus.
+
+## 4. Nanti kalau mau domain sendiri (berbayar)
+
+Beli domain (misalnya `.com` atau `.my.id`), lalu di **Settings**, **Pages**, isi **Custom domain**
+dan ikuti petunjuk DNS dari GitHub. Web ini tidak perlu diubah.
