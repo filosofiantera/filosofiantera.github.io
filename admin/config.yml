@@ -109,6 +109,7 @@ collections:
           - { name: layout, widget: hidden, default: page }
           - { name: title, widget: hidden, default: Tentang }
           - { name: permalink, widget: hidden, default: /tentang/ }
+          - { name: description, widget: hidden, default: "Tentang filosofiantera, penulis esai, cerpen, dan puisi, serta cara menghubunginya." }
           - { name: prose, widget: hidden, default: true }
           - { name: tentang, widget: hidden, default: true }
           - { name: body, label: Cerita tentang dirimu, widget: richtext, required: false, hint: "Bio singkat, email, dan Instagram diatur di Profil, lalu tampil otomatis di halaman ini." }

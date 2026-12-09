@@ -9,10 +9,17 @@
 title: "filosofiantera"               # Nama besar di kepala web dan di tab browser
 author: "filosofiantera"              # Nama penulis di setiap tulisan
 tagline: "Esai, cerpen, dan puisi"    # Kalimat pendek di samping nama
-description: "Kumpulan esai, cerpen, dan puisi."   # Muncul di Google dan pratinjau tautan
+description: "Kumpulan esai, cerpen, puisi, dan renungan filsafat dari filosofiantera."   # Muncul di Google dan pratinjau tautan
 # Bio, email, Instagram, dan X ada di _data/profil.yml (paling mudah lewat panel admin: /admin/)
 
 # --- TEKNIS (biarkan saja) ---
+url: "https://filosofiantera.github.io"
+locale: id_ID
+logo: /assets/img/logo.png           # logo untuk Google (data terstruktur)
+social:                               # akun resmi yang terhubung dengan web ini (untuk Google)
+  name: filosofiantera
+  links:
+    - https://www.instagram.com/meditasiaf/
 lang: id
 timezone: Asia/Jakarta
 permalink: /:year/:title/
@@ -36,22 +43,30 @@ collections:                          # buku dan bab-babnya
   ig:                                # unggahan Instagram (satu file per unggahan)
     output: true
     permalink: /instagram/:title/
-defaults:
+defaults:                             # image = gambar pratinjau saat tautan dibagikan (unggahan Instagram memakai sampulnya sendiri)
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/img/bagikan.jpg
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+      image: /assets/img/bagikan.jpg
   - scope:
       path: ""
       type: buku
     values:
       layout: buku
+      image: /assets/img/bagikan.jpg
   - scope:
       path: ""
       type: bab
     values:
       layout: bab
+      image: /assets/img/bagikan.jpg
   - scope:
       path: ""
       type: ig

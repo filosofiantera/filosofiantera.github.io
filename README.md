@@ -118,7 +118,26 @@ Unggahan baru memakai sampul kain otomatis. Kalau mau pakai sampul asli, unggah 
 
 Nama, bio, dan foto profil di halaman Instagram diatur di panel admin: **Halaman dan profil**, lalu **Profil**.
 
-## 7. Nanti kalau mau domain sendiri (berbayar)
+## 7. Supaya mudah ditemukan di Google
+
+Web ini sudah menyiapkan semua yang dibaca Google: judul dan deskripsi tiap halaman, peta situs (`/sitemap.xml`), `robots.txt`, data terstruktur, logo, dan gambar pratinjau saat tautan dibagikan. Deskripsi utama web ada di `_config.yml` (`description`); ringkasan tiap tulisan diisi di panel admin.
+
+**Daftarkan ke Google Search Console (sekali saja):**
+
+1. Buka https://search.google.com/search-console dan masuk dengan akun Google.
+2. Pilih jenis properti **Awalan URL**, isi `https://filosofiantera.github.io/`, lalu **Lanjutkan**.
+3. Pilih cara verifikasi **Tag HTML** dan salin kode di dalam `content="..."`.
+4. Tempel kode itu di `_config.yml`, di bawah baris `social`:
+   ```yaml
+   webmaster_verifications:
+     google: "KODE_DARI_GOOGLE"
+   ```
+   Tunggu 1-2 menit sampai web diperbarui, lalu klik **Verifikasi** di Search Console.
+5. Di menu **Peta situs**, isi `sitemap.xml` lalu klik **Kirim**.
+
+Google biasanya mulai menampilkan web baru dalam beberapa hari sampai beberapa minggu. Yang paling membantu setelah itu: pasang alamat web di bio Instagram, menulis secara rutin, dan mengisi ringkasan setiap tulisan.
+
+## 8. Nanti kalau mau domain sendiri (berbayar)
 
 Beli domain (misalnya `.com` atau `.my.id`), lalu di **Settings**, **Pages**, isi **Custom domain**
 dan ikuti petunjuk DNS dari GitHub. Web ini tidak perlu diubah.
