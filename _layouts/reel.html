@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- comment -%} One Instagram post: the video waits behind its cover until the reader presses play (nothing loads from Instagram before that), the caption sits beside it as prose. {%- endcomment -%}
+{%- assign reels = site.ig | sort: "date" | reverse -%}
+{%- assign ri = -1 -%}
+{%- for r in reels -%}{%- if r.url == page.url -%}{%- assign ri = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign lebih_baru = false -%}{%- assign lebih_lama = false -%}
+{%- if ri > 0 -%}{%- assign i_b = ri | minus: 1 -%}{%- assign lebih_baru = reels[i_b] -%}{%- endif -%}
+{%- if ri >= 0 -%}{%- assign i_l = ri | plus: 1 -%}{%- if i_l < reels.size -%}{%- assign lebih_lama = reels[i_l] -%}{%- endif -%}{%- endif -%}
+{%- assign jalur = "reel" -%}{%- if page.jenis == "foto" -%}{%- assign jalur = "p" -%}{%- endif -%}
+{%- capture ig_url -%}https://www.instagram.com/{{ jalur }}/{{ page.kode }}/{%- endcapture -%}
+<article class="wrap rl">
+  <div class="rl-media">
+    <button type="button" class="rl-play" data-embed="{{ ig_url }}embed/" aria-label="Putar video dari Instagram">
+      {%- if page.image %}<img src="{{ page.image | relative_url }}" alt="" width="361" height="640">{% else %}<span class="art" data-seed="{{ page.kode | escape }}"></span><span class="gk-q">{{ page.title | escape }}</span>{% endif -%}
+      <span class="gk-play"></span>
+    </button>
+    <p class="rl-note">Video diputar dari Instagram</p>
+  </div>
+  <div class="rl-txt">
+    <p class="meta kicker"><a class="kat" href="{{ '/instagram/' | relative_url }}">Instagram</a><time datetime="{{ page.date | date_to_xmlschema }}">{% include tanggal.html d=page.date %}</time></p>
+    <h1 class="sr">{{ page.title | escape }}</h1>
+    <div class="prose no-cap rl-cap">
+{{ content }}
+    </div>
+    {%- if page.tagar and page.tagar.size > 0 %}
+    <p class="rl-tags">{% for t in page.tagar limit: 6 %}<span>#{{ t | escape }}</span>{% endfor %}</p>
+    {%- endif %}
+    <p class="rl-act"><a class="more" href="{{ ig_url }}" target="_blank" rel="noopener">Buka di Instagram</a></p>
+    <nav class="bab-nav rl-nav" aria-label="Unggahan lain">
+      {% if lebih_baru %}<a class="prev" href="{{ lebih_baru.url | relative_url }}"><span>Lebih baru</span><b>{{ lebih_baru.title | truncate: 64, "…" | escape }}</b></a>{% else %}<span class="ujung"></span>{% endif %}
+      <a class="isi" href="{{ '/instagram/' | relative_url }}">Semua</a>
+      {% if lebih_lama %}<a class="next" href="{{ lebih_lama.url | relative_url }}"><span>Lebih lama</span><b>{{ lebih_lama.title | truncate: 64, "…" | escape }}</b></a>{% else %}<span class="ujung"></span>{% endif %}
+    </nav>
+  </div>
+</article>

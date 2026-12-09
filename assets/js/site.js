@@ -186,6 +186,29 @@
     filter();
   }
 
+  /* ---------- Instagram video: load Instagram's player only when the reader presses play ---------- */
+  var plays = document.querySelectorAll('[data-embed]');
+  for (var pi = 0; pi < plays.length; pi++) plays[pi].addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = this.getAttribute('data-embed');
+    f.title = 'Video Instagram';
+    f.className = 'rl-frame';
+    f.setAttribute('allowtransparency', 'true');
+    f.setAttribute('allowfullscreen', 'true');
+    f.setAttribute('scrolling', 'no');
+    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; clipboard-write');
+    this.parentNode.replaceChild(f, this);
+  });
+  /* Instagram's player reports its height; size the frame to fit it */
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://www.instagram.com') return;
+    var d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+    if (!d || d.type !== 'MEASURE' || !d.details || !(d.details.height > 0)) return;
+    var fr = document.querySelectorAll('.rl-frame');
+    for (var k = 0; k < fr.length; k++) if (fr[k].contentWindow === e.source) fr[k].style.height = Math.ceil(d.details.height) + 'px';
+  });
+
   /* ---------- Writing desk (/tulis/): a loose piece, a new book, a new chapter ---------- */
   var desk = document.querySelector('[data-desk]');
   if (desk) {
@@ -297,5 +320,40 @@
       open('_bab/' + bSel.value, chName(), '---\ntitle: ' + q(one(bJudul.value)) + '\nbuku: ' + q(bSel.value) + '\nbab: ' + Math.round(+bNo.value) + '\n' + (label ? 'label: ' + q(label) + '\n' : '') +
         '---\n\nTulis isi bab di sini. Baris kosong memisahkan paragraf.\n', out);
     });
+    /* 4. Instagram post -> _ig/<kode>.md (caption as body, hashtags as tagar) */
+    var gLink = $('g-link');
+    if (gLink) {
+      $('g-tgl').value = $('t-tgl').value;
+      var igCode = function () {
+        var m = /instagram\.com\/(?:[^\/?#]+\/)?(reels?|p|tv)\/([A-Za-z0-9_-]+)/.exec(gLink.value.trim());
+        return m ? { jalur: m[1], kode: m[2] } : null;
+      };
+      $('f-ig').addEventListener('input', function () {
+        var c = igCode();
+        $('g-file').textContent = c ? 'File baru: _ig/' + c.kode + '.md' : (gLink.value.trim() ? 'Link Instagram belum dikenali.' : '');
+      });
+      $('f-ig').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var out = $('g-file'), c = igCode();
+        if (!c) { out.textContent = 'Tempel dulu link unggahan Instagram, misalnya https://www.instagram.com/reel/...'; gLink.focus(); return; }
+        if (need($('g-tgl'), 'Tanggalnya belum diisi.', out) || need($('g-cap'), 'Captionnya belum diisi.', out)) return;
+        var tags = [], seen = {};
+        var body = $('g-cap').value.replace(/\r/g, '').split('\n').map(function (ln) {
+          ln.replace(/(^|[ \t])#([A-Za-z0-9_]+)/g, function (m, sp, t) {
+            var k = t.toLowerCase();
+            if (!seen[k] && k.indexOf('fyp') < 0) { seen[k] = 1; tags.push(t); }
+            return m;
+          });
+          return ln.replace(/\S*#\S+/g, '').replace(/\s+$/, '');
+        }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        if (!body) { out.textContent = 'Captionnya hanya berisi tagar. Tambahkan tulisannya dulu.'; return; }
+        var first = body.split('\n')[0], mm = /^(.*?[.!?\u2026])(\s|$)/.exec(first);
+        if (mm) first = mm[1];
+        first = first.replace(/[,;:]$/, '');
+        if (first.length > 90) first = first.slice(0, 90).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '\u2026';
+        open('_ig', c.kode + '.md', '---\ntitle: ' + q(first) + '\ndate: ' + $('g-tgl').value + '\nkode: ' + q(c.kode) + '\njenis: ' + q(c.jalur === 'p' ? 'foto' : 'reel') +
+          '\ntagar: [' + tags.map(q).join(', ') + ']\n---\n\n' + body + '\n', out);
+      });
+    }
   }
 })();

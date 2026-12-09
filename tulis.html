@@ -12,6 +12,7 @@ sitemap: false
   <a href="#tulisan" data-tab="tulisan">Tulisan lepas</a>
   <a href="#buku" data-tab="buku">Buku baru</a>
   <a href="#bab" data-tab="bab">Bab baru</a>
+  <a href="#ig" data-tab="ig">Instagram</a>
 </nav>
 
 <section data-pane="tulisan">
@@ -54,6 +55,17 @@ sitemap: false
   <div class="tulis-go"><button type="submit" class="btn">Buka editor di GitHub</button><p class="hint" id="b-file" role="status"></p></div>
 </form>
 </section>
+<section data-pane="ig" hidden>
+<form class="tulis" id="f-ig" novalidate>
+  <div class="two">
+    <label for="g-link">Link unggahan <span>di Instagram: Bagikan, lalu Salin tautan</span><input id="g-link" type="url" inputmode="url" autocomplete="off" placeholder="https://www.instagram.com/reel/…"></label>
+    <label for="g-tgl">Tanggal unggah<input id="g-tgl" type="date"></label>
+  </div>
+  <label for="g-cap">Caption <span>tempel seluruh caption; tagar dipisahkan otomatis</span><textarea id="g-cap" rows="8"></textarea></label>
+  <p class="hint">Unggahan baru memakai sampul kain otomatis. Videonya tetap bisa diputar dari halaman unggahan.</p>
+  <div class="tulis-go"><button type="submit" class="btn">Buka editor di GitHub</button><p class="hint" id="g-file" role="status"></p></div>
+</form>
+</section>
 <script type="application/json" id="data-buku">[{% for b in site.buku %}{% assign bb = site.bab | where: "buku", b.slug | sort: "bab" %}{"slug":{{ b.slug | jsonify }},"title":{{ b.title | jsonify | replace: "</", "<\/" }},"bab":[{% for c in bb %}{"n":{{ c.bab | default: 0 | jsonify }},"label":{{ c.label | default: "" | jsonify | replace: "</", "<\/" }},"title":{{ c.title | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 </div>
 
@@ -70,6 +82,7 @@ sitemap: false
   <ul>
     <li>Urutan daftar isi mengikuti angka <code>bab</code>. Untuk menyisipkan bab, ubah angkanya di bagian atas file.</li>
     <li>Bab yang belum siap dibaca: tambahkan baris <code>published: false</code> di bagian atas file. Hapus barisnya kalau sudah siap.</li>
+    <li>Unggahan Instagram tersimpan di folder <code>_ig</code>, satu file per unggahan, dan tampil di menu Instagram.</li>
     <li>Format sama dengan tulisan lepas: baris kosong memisahkan paragraf, <code>## Subjudul</code>, <code>&gt; kutipan</code>, dan <code>***</code> untuk jeda adegan.</li>
   </ul>
   {% if site.github.repository_nwo %}<p><a class="more" href="https://github.com/{{ site.github.repository_nwo }}/tree/{{ branch }}">Ubah atau hapus file di GitHub</a></p>{% endif %}

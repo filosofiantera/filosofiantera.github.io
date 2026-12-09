@@ -1,0 +1,9 @@
+{%- assign kr = include.r -%}
+<article class="gk">
+  <a class="gk-cover" href="{{ kr.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {%- if kr.image %}<img src="{{ kr.image | relative_url }}" alt="" loading="lazy" decoding="async" width="361" height="640">{% else %}<span class="art" data-seed="{{ kr.kode | escape }}"></span><span class="gk-q">{{ kr.title | escape }}</span>{% endif -%}
+    <span class="gk-play"></span>
+  </a>
+  <p class="meta"><time datetime="{{ kr.date | date_to_xmlschema }}">{% include tanggal.html d=kr.date pendek=true %}</time></p>
+  <h3 class="gk-x"><a href="{{ kr.url | relative_url }}">{{ kr.title | escape }}</a></h3>
+</article>

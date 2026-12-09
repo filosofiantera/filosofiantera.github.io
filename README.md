@@ -86,7 +86,17 @@ Isi bab di sini.
 
 `buku` harus sama dengan nama file bukunya (tanpa `.md`). Untuk Prakata atau Epilog, tambahkan baris `label: "Prakata"` atau `label: "Epilog"`. Bab yang belum siap dibaca: tambahkan `published: false`.
 
-## 5. Nanti kalau mau domain sendiri (berbayar)
+## 5. Instagram
+
+Menu **Instagram** menampilkan unggahan akun Instagram-mu di dalam web. Setiap unggahan punya halaman sendiri: sampul, caption lengkap sebagai tulisan, tagar, dan tombol putar video. Video diambil dari Instagram saat tombolnya ditekan. Kalau musiknya dari pustaka musik Instagram, Instagram mungkin meminta pembaca menonton di aplikasinya.
+
+**Menambah unggahan baru:** buka `alamatwebmu/tulis/#ig`, tempel link unggahan (di Instagram: Bagikan, lalu Salin tautan), isi tanggal, tempel caption. Tagar dipisahkan otomatis. Tersimpan di folder `_ig`, satu file per unggahan.
+
+Unggahan baru memakai sampul kain otomatis. Kalau mau pakai sampul asli, unggah gambarnya ke folder `assets/ig/` dengan nama `KODE.jpg` (kode = bagian link setelah `/reel/`), lalu tambahkan baris `image: "/assets/ig/KODE.jpg"` di bagian atas file unggahan.
+
+Nama, bio, dan foto profil di halaman Instagram ada di file `instagram.html` dan `assets/ig/profil.jpg`.
+
+## 6. Nanti kalau mau domain sendiri (berbayar)
 
 Beli domain (misalnya `.com` atau `.my.id`), lalu di **Settings**, **Pages**, isi **Custom domain**
 dan ikuti petunjuk DNS dari GitHub. Web ini tidak perlu diubah.

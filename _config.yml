@@ -35,6 +35,9 @@ collections:                          # buku dan bab-babnya
   bab:
     output: true
     permalink: /buku/:path/
+  ig:                                # unggahan Instagram (satu file per unggahan)
+    output: true
+    permalink: /instagram/:title/
 defaults:
   - scope:
       path: ""
@@ -51,3 +54,8 @@ defaults:
       type: bab
     values:
       layout: bab
+  - scope:
+      path: ""
+      type: ig
+    values:
+      layout: reel

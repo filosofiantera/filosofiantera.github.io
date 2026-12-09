@@ -1,0 +1,28 @@
+---
+layout: page
+title: Instagram
+permalink: /instagram/
+lebar: true
+nama: "Meditasia"
+bio: "Words that make you think. Grow your mind 🌱"
+---
+{%- assign ig_akun = site.instagram | default: "" -%}
+{%- assign reels = site.ig | sort: "date" | reverse -%}
+<div class="igp">
+  <span class="igp-ava"><img src="{{ '/assets/ig/profil.jpg' | relative_url }}" alt="" width="150" height="150"></span>
+  <div class="igp-txt">
+    <p class="igp-nama">{{ page.nama | escape }}</p>
+    {% if ig_akun != "" %}<p class="meta"><span>@{{ ig_akun | escape }}</span></p>{% endif %}
+    <p class="igp-bio">{{ page.bio | escape }}</p>
+    {% if ig_akun != "" %}<a class="more" href="https://www.instagram.com/{{ ig_akun | escape }}/" target="_blank" rel="noopener">Ikuti di Instagram</a>{% endif %}
+  </div>
+</div>
+{%- if reels.size == 0 %}
+<p class="page-x">Unggahan pertama segera tampil di sini.</p>
+{%- else %}
+<div class="gram">
+{%- for r in reels -%}
+{% include kartu-reel.html r=r %}
+{%- endfor -%}
+</div>
+{%- endif %}
