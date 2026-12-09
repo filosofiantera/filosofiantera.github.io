@@ -46,7 +46,7 @@ body_class: home
 </section>
 {%- endif -%}
 {%- if posts.size > 0 -%}
-{%- assign kats = site.posts | map: "kategori" | compact | uniq | sort -%}
+{%- include rubrik-urut.html -%}
 {%- if kats.size > 0 -%}
 <section class="wrap rubrik" aria-labelledby="h-rubrik">
   <div class="sec-h">{% include orn.html %}<h2 id="h-rubrik">Rubrik</h2></div>

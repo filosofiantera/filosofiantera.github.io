@@ -1,0 +1,6 @@
+{%- comment -%} Sets `kats`: rubrics that have posts, in the order of _data/rubrik.yml, then any others A-Z. {%- endcomment -%}
+{%- assign dipakai = site.posts | map: "kategori" | compact | uniq -%}
+{%- assign kats = "" | split: "" -%}
+{%- for k in site.data.rubrik -%}{%- if dipakai contains k -%}{%- assign kats = kats | push: k -%}{%- endif -%}{%- endfor -%}
+{%- assign sisa = dipakai | sort -%}
+{%- for k in sisa -%}{%- unless kats contains k -%}{%- assign kats = kats | push: k -%}{%- endunless -%}{%- endfor -%}

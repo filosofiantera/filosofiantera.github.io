@@ -22,7 +22,7 @@ sitemap: false
     <label for="t-kat">Rubrik<input id="t-kat" list="t-kats" maxlength="40" placeholder="Esai, Cerpen, Puisi" autocomplete="off"></label>
     <label for="t-tgl">Tanggal<input id="t-tgl" type="date"></label>
   </div>
-  <datalist id="t-kats">{% assign kats = site.posts | map: "kategori" | compact | uniq | sort %}{% for k in kats %}<option value="{{ k | escape }}"></option>{% endfor %}</datalist>
+  <datalist id="t-kats">{% include rubrik-urut.html %}{% assign pilihan = site.data.rubrik | concat: kats | uniq %}{% for k in pilihan %}<option value="{{ k | escape }}"></option>{% endfor %}</datalist>
   <label for="t-ring">Ringkasan <span>opsional, 1-2 kalimat yang tampil di bawah judul</span><textarea id="t-ring" rows="2" maxlength="300"></textarea></label>
   <div class="tulis-go"><button type="submit" class="btn">Buka editor di GitHub</button><p class="hint" id="t-file" role="status"></p></div>
 </form>
