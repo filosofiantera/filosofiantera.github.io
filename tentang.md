@@ -2,7 +2,7 @@
 layout: page
 title: Tentang
 permalink: /tentang/
-description: "Tentang filosofiantera, penulis esai, cerpen, dan puisi, serta cara menghubunginya."
+description: "Tentang filosofiantera, penulis esai dan bacaan edukasi, serta cara menghubunginya."
 prose: true
 tentang: true
 ---

@@ -8,8 +8,8 @@
 # --- IDENTITAS ---
 title: "filosofiantera"               # Nama besar di kepala web dan di tab browser
 author: "filosofiantera"              # Nama penulis di setiap tulisan
-tagline: "Esai, cerpen, dan puisi"    # Kalimat pendek di samping nama
-description: "Kumpulan esai, cerpen, puisi, dan renungan filsafat dari filosofiantera."   # Muncul di Google dan pratinjau tautan
+tagline: "Esai dan bacaan edukasi"    # Kalimat pendek di samping nama
+description: "Kumpulan esai, bacaan edukasi, dan renungan filsafat dari filosofiantera."   # Muncul di Google dan pratinjau tautan
 # Bio, email, Instagram, dan X ada di _data/profil.yml (paling mudah lewat panel admin: /admin/)
 
 # --- TEKNIS (biarkan saja) ---

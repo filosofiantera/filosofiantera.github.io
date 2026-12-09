@@ -35,7 +35,7 @@ collections:
   - name: tulisan
     label: Tulisan
     label_singular: Tulisan
-    description: Esai, cerpen, dan puisi. Tampil di Beranda dan Arsip.
+    description: Esai dan bacaan edukasi. Tampil di Beranda dan Arsip (rubrik Edukasi juga di menu Edukasi).
     folder: _posts
     create: true
     slug: "{{date | date('YYYY-MM-DD')}}-{{title | lower}}"
@@ -109,7 +109,7 @@ collections:
           - { name: layout, widget: hidden, default: page }
           - { name: title, widget: hidden, default: Tentang }
           - { name: permalink, widget: hidden, default: /tentang/ }
-          - { name: description, widget: hidden, default: "Tentang filosofiantera, penulis esai, cerpen, dan puisi, serta cara menghubunginya." }
+          - { name: description, widget: hidden, default: "Tentang filosofiantera, penulis esai dan bacaan edukasi, serta cara menghubunginya." }
           - { name: prose, widget: hidden, default: true }
           - { name: tentang, widget: hidden, default: true }
           - { name: body, label: Cerita tentang dirimu, widget: richtext, required: false, hint: "Bio singkat, email, dan Instagram diatur di Profil, lalu tampil otomatis di halaman ini." }
