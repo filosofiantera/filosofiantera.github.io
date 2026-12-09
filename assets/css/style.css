@@ -293,7 +293,7 @@ a:hover .book .art svg{transform:none}
 .rak-home{padding-bottom:clamp(72px,9vw,136px)}
 .page-body.page-wide{max-width:1120px}
 .rak-note{margin-top:34px}
-.edu-kosong{max-width:340px;margin:0 auto;opacity:.55}
+.edu-kosong{max-width:340px;margin:0 auto;opacity:.75}
 .edu-kosong .art{display:block}
 
 .vol{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,104px);align-items:start;max-width:calc(1120px + 2 * var(--pad));padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(56px,7vw,96px)}
@@ -431,3 +431,9 @@ a.gk-cover:hover .gk-play{background:rgba(20,17,13,.6)}
   .rl-cap>p:first-child{font-size:25px}
 }
 @media (max-width:400px){.nav{gap:0 10px}.nav a{font-size:10.5px;letter-spacing:.1em;padding-left:.1em}.nav a::after{left:.1em;right:.1em}}
+/* six menu items: two even rows of three where one row no longer fits */
+@media (max-width:440px){
+  .nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:0 24px}
+  .nav a{justify-content:center;min-height:40px;font-size:11.5px;letter-spacing:.16em;padding-left:.16em}
+  .nav a::after{left:.16em;right:.16em;bottom:9px}
+}
