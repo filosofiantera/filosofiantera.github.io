@@ -8,9 +8,9 @@
       <a href="{{ '/arsip/' | relative_url }}">Arsip</a>
       <a href="{{ '/tentang/' | relative_url }}">Tentang</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      {% if site.instagram and site.instagram != "" %}<a href="https://www.instagram.com/{{ site.instagram | escape }}/">Instagram</a>{% endif %}
-      {% if site.x and site.x != "" %}<a href="https://x.com/{{ site.x | escape }}">X</a>{% endif %}
-      {% if site.email and site.email != "" %}<a href="mailto:{{ site.email | escape }}">Email</a>{% endif %}
+      {% if site.data.profil.instagram and site.data.profil.instagram != "" %}<a href="https://www.instagram.com/{{ site.data.profil.instagram | escape }}/">Instagram</a>{% endif %}
+      {% if site.data.profil.x and site.data.profil.x != "" %}<a href="https://x.com/{{ site.data.profil.x | escape }}">X</a>{% endif %}
+      {% if site.data.profil.email and site.data.profil.email != "" %}<a href="mailto:{{ site.data.profil.email | escape }}">Email</a>{% endif %}
     </nav>
     <p class="copy">© {{ site.time | date: "%Y" }} {{ site.author | escape }}</p>
   </div>

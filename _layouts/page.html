@@ -4,6 +4,8 @@ layout: default
 <article class="wrap page">
   <header class="page-h"><h1>{{ page.title | escape }}</h1>{% include orn.html %}</header>
   <div class="page-body{% if page.prose %} prose no-cap{% endif %}{% if page.lebar %} page-wide{% endif %}">
+{% if page.tentang and site.data.profil.bio and site.data.profil.bio != "" %}<p class="page-lead">{{ site.data.profil.bio | escape }}</p>{% endif %}
 {{ content }}
+{% if page.tentang %}{% include kontak.html %}{% endif %}
   </div>
 </article>

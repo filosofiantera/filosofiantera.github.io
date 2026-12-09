@@ -1,7 +1,7 @@
 {%- capture items -%}
-{% if site.email and site.email != "" %}<li><span>Email</span><a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></li>{% endif %}
-{% if site.instagram and site.instagram != "" %}<li><span>Instagram</span><a href="https://www.instagram.com/{{ site.instagram | escape }}/">@{{ site.instagram | escape }}</a></li>{% endif %}
-{% if site.x and site.x != "" %}<li><span>X</span><a href="https://x.com/{{ site.x | escape }}">@{{ site.x | escape }}</a></li>{% endif %}
+{% if site.data.profil.email and site.data.profil.email != "" %}<li><span>Email</span><a href="mailto:{{ site.data.profil.email | escape }}">{{ site.data.profil.email | escape }}</a></li>{% endif %}
+{% if site.data.profil.instagram and site.data.profil.instagram != "" %}<li><span>Instagram</span><a href="https://www.instagram.com/{{ site.data.profil.instagram | escape }}/">@{{ site.data.profil.instagram | escape }}</a></li>{% endif %}
+{% if site.data.profil.x and site.data.profil.x != "" %}<li><span>X</span><a href="https://x.com/{{ site.data.profil.x | escape }}">@{{ site.data.profil.x | escape }}</a></li>{% endif %}
 {%- endcapture -%}
 {%- assign items_t = items | strip -%}
 {%- if items_t != "" -%}<ul class="kontak">{{ items }}</ul>{%- endif -%}

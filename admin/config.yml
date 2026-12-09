@@ -1,0 +1,125 @@
+# ============================================================
+#  PANEL ADMIN (Sveltia CMS) - https://filosofiantera.github.io/admin/
+#  Hanya akun GitHub yang punya akses tulis ke repository ini yang bisa
+#  masuk dan menyimpan. Pengunjung biasa tidak bisa mengubah apa pun.
+# ============================================================
+
+backend:
+  name: github
+  repo: filosofiantera/filosofiantera.github.io
+  branch: main
+  auth_methods: [token]            # masuk dengan token GitHub (tanpa server tambahan)
+  commit_messages:
+    create: "Admin: tambah {{collection}} {{slug}}"
+    update: "Admin: ubah {{collection}} {{slug}}"
+    delete: "Admin: hapus {{collection}} {{slug}}"
+    uploadMedia: "Admin: unggah {{path}}"
+    deleteMedia: "Admin: hapus {{path}}"
+
+app_title: Admin filosofiantera
+logo:
+  src: /favicon.svg
+site_url: https://filosofiantera.github.io
+display_url: https://filosofiantera.github.io
+logout_redirect_url: https://filosofiantera.github.io/
+
+media_folder: assets/img            # gambar yang disisipkan di dalam tulisan
+public_folder: /assets/img
+
+slug:                               # nama file: huruf kecil tanpa aksen, aman untuk Jekyll
+  encoding: ascii
+  clean_accents: true
+  lowercase: false                  # kode Instagram harus tetap huruf besar-kecil aslinya
+
+collections:
+  - name: tulisan
+    label: Tulisan
+    label_singular: Tulisan
+    description: Esai, cerpen, dan puisi. Tampil di Beranda dan Arsip.
+    folder: _posts
+    create: true
+    slug: "{{date | date('YYYY-MM-DD')}}-{{title | lower}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Judul }
+      - { name: date, label: Tanggal, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
+      - { name: kategori, label: Rubrik, required: false, hint: "Misalnya Esai, Cerpen, atau Puisi. Puisi tampil tanpa huruf awal besar." }
+      - { name: ringkasan, label: Ringkasan, widget: text, required: false, hint: "Satu atau dua kalimat. Tampil di kartu tulisan dan saat tautannya dibagikan." }
+      - { name: published, label: Tampilkan di web, widget: boolean, default: true, hint: "Matikan untuk menyimpannya sebagai draf yang belum tampil." }
+      - { name: body, label: Isi, widget: richtext, hint: "Enter untuk paragraf baru. Shift+Enter untuk baris baru dalam satu bait." }
+
+  - name: buku
+    label: Buku
+    label_singular: Buku
+    description: Judul, ringkasan, dan sinopsis buku. Isi bukunya ditulis di koleksi Bab.
+    folder: _buku
+    create: true
+    slug: "{{title | lower}}"
+    fields:
+      - { name: title, label: Judul buku }
+      - { name: ringkasan, label: Ringkasan, widget: text, required: false, hint: "Satu kalimat di bawah judul." }
+      - { name: status, label: Status, widget: select, options: ["Sedang ditulis", "Selesai"], default: "Sedang ditulis", hint: "Ubah ke Selesai kalau semua bab sudah ditulis." }
+      - { name: body, label: Sinopsis, widget: richtext, required: false }
+
+  - name: bab
+    label: Bab
+    label_singular: Bab
+    description: Prakata, bab, dan epilog. Urutan di daftar isi mengikuti nomor urut.
+    folder: _bab
+    create: true
+    slug: "{{title | lower}}"
+    path: "{{buku}}/{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [bab, title]
+    view_groups: [{ label: Buku, field: buku }]
+    fields:
+      - { name: buku, label: Buku, widget: relation, collection: buku, value_field: "{{slug}}", search_fields: [title], display_fields: [title] }
+      - { name: title, label: Judul bab }
+      - { name: bab, label: Nomor urut, widget: number, value_type: int, min: 0, default: 1, hint: "Prakata 0, bab pertama 1, dan seterusnya. Epilog memakai nomor setelah bab terakhir." }
+      - { name: label, label: Jenis, widget: select, options: [Prakata, Epilog], required: false, hint: "Kosongkan untuk bab biasa (tampil sebagai Bab I, II, III)." }
+      - { name: published, label: Tampilkan di web, widget: boolean, default: true, hint: "Matikan untuk bab yang belum siap dibaca." }
+      - { name: body, label: Isi bab, widget: richtext, hint: "Enter untuk paragraf baru. Shift+Enter untuk baris baru." }
+
+  - name: ig
+    label: Instagram
+    label_singular: Unggahan Instagram
+    description: Unggahan yang tampil di menu Instagram. Videonya diputar dari Instagram.
+    folder: _ig
+    create: true
+    slug: "{{kode}}"
+    media_folder: /assets/ig
+    public_folder: /assets/ig
+    sortable_fields: [date, title]
+    fields:
+      - { name: kode, label: Kode unggahan, pattern: ['^[A-Za-z0-9_-]+$', 'Isi kodenya saja, misalnya DXB-DO_kQOJ'], hint: "Bagian link setelah /reel/ atau /p/. Contoh: instagram.com/reel/DXB-DO_kQOJ/ berarti DXB-DO_kQOJ." }
+      - { name: jenis, label: Jenis, widget: select, options: [{ label: Reel, value: reel }, { label: Foto, value: foto }], default: reel }
+      - { name: date, label: Tanggal unggah, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
+      - { name: title, label: Judul, hint: "Kalimat pertama caption. Tampil di bawah sampul." }
+      - { name: image, label: Sampul, widget: image, required: false, hint: "Opsional, sebaiknya gambar tegak 9:16. Kosongkan untuk sampul kain otomatis." }
+      - { name: tagar, label: Tagar, widget: list, required: false, hint: "Tanpa tanda #, pisahkan dengan koma." }
+      - { name: body, label: Caption, widget: richtext, hint: "Caption tanpa tagar." }
+
+  - name: halaman
+    label: Halaman dan profil
+    files:
+      - name: tentang
+        label: Halaman Tentang
+        file: tentang.md
+        fields:
+          - { name: layout, widget: hidden, default: page }
+          - { name: title, widget: hidden, default: Tentang }
+          - { name: permalink, widget: hidden, default: /tentang/ }
+          - { name: prose, widget: hidden, default: true }
+          - { name: tentang, widget: hidden, default: true }
+          - { name: body, label: Cerita tentang dirimu, widget: richtext, required: false, hint: "Bio singkat, email, dan Instagram diatur di Profil, lalu tampil otomatis di halaman ini." }
+      - name: profil
+        label: Profil
+        file: _data/profil.yml
+        fields:
+          - { name: bio, label: Bio singkat, widget: text, required: false, hint: "1-3 kalimat. Tampil di halaman Tentang dan di bawah setiap tulisan." }
+          - { name: email, label: Email, required: false, hint: "Kosongkan kalau tidak mau ditampilkan." }
+          - { name: instagram, label: Username Instagram, required: false, hint: "Tanpa @." }
+          - { name: x, label: Username X, required: false, hint: "Tanpa @." }
+          - { name: ig_nama, label: Nama di halaman Instagram, required: false }
+          - { name: ig_bio, label: Bio di halaman Instagram, widget: text, required: false }
+          - { name: ig_foto, label: Foto profil di halaman Instagram, widget: image, required: false, media_folder: /assets/ig, public_folder: /assets/ig }

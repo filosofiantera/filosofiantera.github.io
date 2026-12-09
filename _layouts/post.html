@@ -28,7 +28,7 @@ layout: default
       <span class="mono" aria-hidden="true">{{ site.author | slice: 0 }}</span>
       <span class="lbl">Penulis</span>
       <h2><a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></h2>
-      {% if site.bio and site.bio != "" %}<p>{{ site.bio | escape }}</p>{% else %}<p>{{ site.tagline | escape }}</p>{% endif %}
+      {% if site.data.profil.bio and site.data.profil.bio != "" %}<p>{{ site.data.profil.bio | escape }}</p>{% else %}<p>{{ site.tagline | escape }}</p>{% endif %}
     </div>
     {% if page.previous or page.next %}
     <nav class="pn" aria-label="Tulisan lain">

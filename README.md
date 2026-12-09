@@ -21,12 +21,34 @@ Web ini jalan gratis di **GitHub Pages**. Alamatnya nanti: `https://USERNAME.git
 ## 2. Pasang nama dan profilmu
 
 Di GitHub, buka file `_config.yml`, klik ikon pensil, lalu isi bagian IDENTITAS:
-`title` (nama besar di kepala web), `author`, `tagline`, `bio`, `email`, `instagram`, `x`.
+`title` (nama besar di kepala web), `author`, `tagline`, `description`.
 Klik **Commit changes**. Web berubah dalam 1-2 menit.
 
-Cerita lebih panjang tentang dirimu bisa ditulis di file `tentang.md`.
+Bio, email, Instagram, X, dan cerita tentang dirimu diisi lewat panel admin (bagian 3):
+**Halaman dan profil**, lalu **Profil** atau **Halaman Tentang**.
 
-## 3. Menulis
+## 3. Panel admin (cara paling mudah)
+
+Buka `https://filosofiantera.github.io/admin/` dan simpan sebagai bookmark. Di sana kamu bisa menambah, mengubah, dan menghapus tulisan, buku, bab, unggahan Instagram, halaman Tentang, dan profil lewat form biasa. Setiap kali kamu klik **Save**, web berubah sendiri dalam 1-2 menit.
+
+**Siapa yang bisa masuk:** hanya akun GitHub yang punya akses tulis ke repository web ini. Pengunjung lain hanya melihat halaman masuk dan tidak bisa menyimpan apa pun.
+
+**Masuk pertama kali (sekali per browser):**
+
+1. Di halaman admin, klik **Sign In Using Access Token**, lalu klik tautan **GitHub user settings page**.
+2. Di GitHub: bagian *Repository access* pilih **Only select repositories**, lalu pilih repository web ini. Izin *Contents* sudah terisi **Read and write**. Atur *Expiration* sesuai keinginan.
+3. Klik **Generate token**, salin tokennya, tempel di halaman admin, lalu klik **Sign In**.
+
+Token tersimpan di browser itu saja. Jangan bagikan token ke siapa pun. Kalau token kedaluwarsa atau kamu pindah browser, buat token baru dengan cara yang sama.
+
+**Menambah admin lain:** di GitHub, buka repository web ini, **Settings**, **Collaborators**, lalu undang akun GitHub orangnya. Setelah undangannya diterima, ia membuat tokennya sendiri dengan langkah di atas. Untuk mencabut akses, hapus orangnya dari daftar Collaborators.
+
+**Tips menulis di panel admin:**
+- Enter membuat paragraf baru. Shift+Enter membuat baris baru dalam satu bait (penting untuk puisi).
+- Matikan **Tampilkan di web** untuk menyimpan tulisan atau bab sebagai draf yang belum tampil.
+- Bab baru: pilih bukunya, isi judul, lalu nomor urut (Prakata 0, bab pertama 1, dan seterusnya).
+
+## 4. Menulis lewat GitHub (cara lama, tetap bisa)
 
 **Cara cepat:** buka `https://USERNAME.github.io/tulis/` (simpan sebagai bookmark).
 Isi judul, rubrik, dan tanggal, lalu klik **Buka editor di GitHub**. Tulis isinya di bawah
@@ -55,7 +77,7 @@ Rubrik `Puisi` otomatis tidak memakai huruf awal besar.
 **Ubah atau hapus tulisan:** buka file-nya di folder `_posts`, klik ikon pensil untuk mengubah,
 atau menu titik tiga lalu **Delete file** untuk menghapus.
 
-## 4. Menulis buku
+## 5. Menulis buku
 
 Menu **Buku** berisi naskah panjang yang dibaca bab demi bab. Setiap buku punya sampul, sinopsis, dan daftar isi yang tersusun sendiri.
 
@@ -86,7 +108,7 @@ Isi bab di sini.
 
 `buku` harus sama dengan nama file bukunya (tanpa `.md`). Untuk Prakata atau Epilog, tambahkan baris `label: "Prakata"` atau `label: "Epilog"`. Bab yang belum siap dibaca: tambahkan `published: false`.
 
-## 5. Instagram
+## 6. Instagram
 
 Menu **Instagram** menampilkan unggahan akun Instagram-mu di dalam web. Setiap unggahan punya halaman sendiri: sampul, caption lengkap sebagai tulisan, tagar, dan tombol putar video. Video diambil dari Instagram saat tombolnya ditekan. Kalau musiknya dari pustaka musik Instagram, Instagram mungkin meminta pembaca menonton di aplikasinya.
 
@@ -94,9 +116,9 @@ Menu **Instagram** menampilkan unggahan akun Instagram-mu di dalam web. Setiap u
 
 Unggahan baru memakai sampul kain otomatis. Kalau mau pakai sampul asli, unggah gambarnya ke folder `assets/ig/` dengan nama `KODE.jpg` (kode = bagian link setelah `/reel/`), lalu tambahkan baris `image: "/assets/ig/KODE.jpg"` di bagian atas file unggahan.
 
-Nama, bio, dan foto profil di halaman Instagram ada di file `instagram.html` dan `assets/ig/profil.jpg`.
+Nama, bio, dan foto profil di halaman Instagram diatur di panel admin: **Halaman dan profil**, lalu **Profil**.
 
-## 6. Nanti kalau mau domain sendiri (berbayar)
+## 7. Nanti kalau mau domain sendiri (berbayar)
 
 Beli domain (misalnya `.com` atau `.my.id`), lalu di **Settings**, **Pages**, isi **Custom domain**
 dan ikuti petunjuk DNS dari GitHub. Web ini tidak perlu diubah.

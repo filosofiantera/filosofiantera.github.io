@@ -1,6 +1,7 @@
 # ============================================================
 #  PENGATURAN WEB
 #  Ubah bagian IDENTITAS sesuai dirimu, lalu klik "Commit changes".
+#  Tulisan, buku, Instagram, dan profil diisi lewat panel admin: /admin/
 #  Web diperbarui sendiri dalam 1-2 menit.
 # ============================================================
 
@@ -9,10 +10,7 @@ title: "filosofiantera"               # Nama besar di kepala web dan di tab brow
 author: "filosofiantera"              # Nama penulis di setiap tulisan
 tagline: "Esai, cerpen, dan puisi"    # Kalimat pendek di samping nama
 description: "Kumpulan esai, cerpen, dan puisi."   # Muncul di Google dan pratinjau tautan
-bio: ""                               # 1-3 kalimat tentang dirimu (halaman Tentang dan di bawah tiap tulisan)
-email: ""                             # contoh: nama@gmail.com (kosongkan kalau tidak mau ditampilkan)
-instagram: "meditasiaf"                # username Instagram tanpa @
-x: ""                                 # username X/Twitter tanpa @
+# Bio, email, Instagram, dan X ada di _data/profil.yml (paling mudah lewat panel admin: /admin/)
 
 # --- TEKNIS (biarkan saja) ---
 lang: id
