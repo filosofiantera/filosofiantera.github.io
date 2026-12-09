@@ -1,0 +1,20 @@
+---
+layout: page
+title: Edukasi
+permalink: /edukasi/
+description: "Tulisan edukasi dari filosofiantera: bacaan untuk belajar bersama."
+lebar: true
+---
+{%- comment -%} Lists every post whose rubric is site.rubrik_edukasi (set in _config.yml). Posting here = choosing that rubric in Meja Tulis. {%- endcomment -%}
+{%- assign items = site.posts | where: "kategori", site.rubrik_edukasi -%}
+<p class="page-x">Bacaan untuk belajar bersama, dari yang paling baru.</p>
+{%- if items.size == 0 %}
+<div class="edu-kosong"><span class="art" data-seed="{{ site.rubrik_edukasi | escape }}" data-k="{{ site.rubrik_edukasi | escape }}"></span></div>
+<p class="page-x rak-note">Tulisan edukasi pertama sedang disiapkan.</p>
+{%- else %}
+<div class="grid">
+{%- for p in items -%}
+{% include kartu.html p=p %}
+{%- endfor -%}
+</div>
+{%- endif %}

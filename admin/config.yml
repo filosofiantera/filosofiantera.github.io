@@ -43,7 +43,7 @@ collections:
     fields:
       - { name: title, label: Judul }
       - { name: date, label: Tanggal, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
-      - { name: kategori, label: Rubrik, required: false, hint: "Misalnya Esai, Cerpen, atau Puisi. Puisi tampil tanpa huruf awal besar." }
+      - { name: kategori, label: Rubrik, required: false, hint: "Misalnya Esai, Cerpen, Puisi, atau Edukasi (tampil di menu Edukasi). Puisi tampil tanpa huruf awal besar." }
       - { name: ringkasan, label: Ringkasan, widget: text, required: false, hint: "Satu atau dua kalimat. Tampil di kartu tulisan dan saat tautannya dibagikan." }
       - { name: published, label: Tampilkan di web, widget: boolean, default: true, hint: "Matikan untuk menyimpannya sebagai draf yang belum tampil." }
       - { name: body, label: Isi, widget: richtext, hint: "Enter untuk paragraf baru. Shift+Enter untuk baris baru dalam satu bait." }

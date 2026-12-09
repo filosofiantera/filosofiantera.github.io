@@ -6,7 +6,7 @@ layout: default
 <div class="progress" aria-hidden="true"><span></span></div>
 <article class="post">
   <header class="wrap post-h">
-    {% if page.kategori %}<p class="meta kicker"><a class="kat" href="{{ '/arsip/' | relative_url }}#{{ page.kategori | slugify }}">{{ page.kategori | escape }}</a></p>{% endif %}
+    {% if page.kategori %}<p class="meta kicker"><a class="kat" href="{% include kat-url.html k=page.kategori %}">{{ page.kategori | escape }}</a></p>{% endif %}
     <h1 class="post-t">{{ page.title | escape }}</h1>
     {% if page.ringkasan %}<p class="dek">{{ page.ringkasan | escape }}</p>{% endif %}
     {% include orn.html %}

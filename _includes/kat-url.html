@@ -1,0 +1,2 @@
+{%- comment -%} Where a rubric label links: the Edukasi page for that rubric, otherwise the archive filtered to it. {%- endcomment -%}
+{%- if include.k == site.rubrik_edukasi -%}{{ '/edukasi/' | relative_url }}{%- else -%}{{ '/arsip/' | relative_url }}#{{ include.k | slugify }}{%- endif -%}

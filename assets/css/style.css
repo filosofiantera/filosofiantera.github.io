@@ -293,6 +293,8 @@ a:hover .book .art svg{transform:none}
 .rak-home{padding-bottom:clamp(72px,9vw,136px)}
 .page-body.page-wide{max-width:1120px}
 .rak-note{margin-top:34px}
+.edu-kosong{max-width:340px;margin:0 auto;opacity:.55}
+.edu-kosong .art{display:block}
 
 .vol{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,104px);align-items:start;max-width:calc(1120px + 2 * var(--pad));padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(56px,7vw,96px)}
 .buku-cover{position:sticky;top:36px;width:100%;max-width:400px;justify-self:center}

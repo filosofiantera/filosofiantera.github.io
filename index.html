@@ -18,7 +18,7 @@ body_class: home
 <section class="wrap lead">
   <a class="lead-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="art art-lg" data-seed="{{ lead.title | escape }}" data-k="{{ lead.kategori | escape }}"{% include warna.html k=lead.kategori %}></span></a>
   <div class="lead-txt">
-    <p class="meta">{% if lead.kategori %}<a class="kat" href="{{ '/arsip/' | relative_url }}#{{ lead.kategori | slugify }}">{{ lead.kategori | escape }}</a>{% endif %}<time datetime="{{ lead.date | date_to_xmlschema }}">{% include tanggal.html d=lead.date %}</time><span>{{ lk | divided_by: 200 | at_least: 1 }} menit baca</span></p>
+    <p class="meta">{% if lead.kategori %}<a class="kat" href="{% include kat-url.html k=lead.kategori %}">{{ lead.kategori | escape }}</a>{% endif %}<time datetime="{{ lead.date | date_to_xmlschema }}">{% include tanggal.html d=lead.date %}</time><span>{{ lk | divided_by: 200 | at_least: 1 }} menit baca</span></p>
     <h2 class="lead-t"><a href="{{ lead.url | relative_url }}">{{ lead.title | escape }}</a></h2>
     <p class="lead-x">{{ lead.ringkasan | default: lead.excerpt | strip_html | truncatewords: 46 }}</p>
     <a class="more" href="{{ lead.url | relative_url }}">Baca tulisan</a>
@@ -53,7 +53,7 @@ body_class: home
   <ul>
   {%- for k in kats -%}
   {%- assign n = site.posts | where: "kategori", k | size -%}
-  <li><a href="{{ '/arsip/' | relative_url }}#{{ k | slugify }}">{{ k | escape }}<b>{{ n }}<span class="sr"> tulisan</span></b></a></li>
+  <li><a href="{% include kat-url.html k=k %}">{{ k | escape }}<b>{{ n }}<span class="sr"> tulisan</span></b></a></li>
   {%- endfor -%}
   </ul>
 </section>

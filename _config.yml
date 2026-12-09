@@ -25,6 +25,7 @@ webmaster_verifications:              # bukti kepemilikan untuk Google Search Co
 lang: id
 timezone: Asia/Jakarta
 permalink: /:year/:title/
+rubrik_edukasi: "Edukasi"              # tulisan dengan rubrik ini tampil di menu Edukasi (/edukasi/)
 markdown: kramdown
 kramdown:
   input: GFM

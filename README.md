@@ -86,6 +86,8 @@ Contoh lengkap semua format ada di `_drafts/contoh-format-tulisan.md` (folder `_
 `**tebal**`, `*miring*`, `## Subjudul`, `> kutipan`, dan `***` di baris sendiri untuk jeda adegan.
 Rubrik `Puisi` otomatis tidak memakai huruf awal besar.
 
+**Menu Edukasi** (`/edukasi/`) menampilkan semua tulisan dengan rubrik `Edukasi`. Untuk mengisinya, cukup pilih rubrik Edukasi saat menulis di Meja Tulis. Nama rubriknya diatur di `_config.yml` (`rubrik_edukasi`).
+
 Daftar rubrik (Esai, Cerpen, Puisi, dan yang kamu tambahkan) ada di `_data/rubrik.yml`. Paling mudah mengubahnya lewat Meja Tulis: **Pengaturan**, bagian **Rubrik** (tambah, hapus, atau naikkan urutan). Urutannya dipakai di beranda dan arsip; rubrik baru muncul di web setelah ada tulisan yang memakainya.
 
 **Ubah atau hapus tulisan:** buka file-nya di folder `_posts`, klik ikon pensil untuk mengubah,
