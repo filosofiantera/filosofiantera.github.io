@@ -1,9 +1,8 @@
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id">
-      <a class="foot-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-      {% if site.tagline %}<p>{{ site.tagline | escape }}</p>{% endif %}
-    </div>
+    {% include orn.html %}
+    <a class="foot-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    {% if site.tagline %}<p class="foot-tag">{{ site.tagline | escape }}</p>{% endif %}
     <nav class="foot-nav" aria-label="Tautan">
       <a href="{{ '/arsip/' | relative_url }}">Arsip</a>
       <a href="{{ '/tentang/' | relative_url }}">Tentang</a>

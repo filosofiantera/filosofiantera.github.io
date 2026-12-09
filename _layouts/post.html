@@ -6,20 +6,17 @@ layout: default
 <div class="progress" aria-hidden="true"><span></span></div>
 <article class="post">
   <header class="wrap post-h">
+    {% if page.kategori %}<p class="meta kicker"><a class="kat" href="{{ '/arsip/' | relative_url }}#{{ page.kategori | slugify }}">{{ page.kategori | escape }}</a></p>{% endif %}
     <h1 class="post-t">{{ page.title | escape }}</h1>
     {% if page.ringkasan %}<p class="dek">{{ page.ringkasan | escape }}</p>{% endif %}
-    <div class="byline meta">
-      <span>Oleh <a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></span>
-      <time datetime="{{ page.date | date_to_xmlschema }}">{% include tanggal.html d=page.date %}</time>
-      <span>{{ menit }} menit baca</span>
-      {% if page.kategori %}<a class="kat" href="{{ '/arsip/' | relative_url }}#{{ page.kategori | slugify }}">{{ page.kategori | escape }}</a>{% endif %}
-    </div>
+    {% include orn.html %}
+    <p class="meta byline"><span>Oleh <a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></span><time datetime="{{ page.date | date_to_xmlschema }}">{% include tanggal.html d=page.date %}</time><span>{{ menit }} menit baca</span></p>
   </header>
   <div class="wrap wide"><span class="art art-banner" data-seed="{{ page.title | escape }}" data-k="{{ page.kategori | escape }}"{% include warna.html k=page.kategori %}></span></div>
-  <div class="wrap prose{% if page.kategori == 'Puisi' or page.dropcap == false %} no-cap{% endif %}">
+  <div class="wrap narrow prose{% if page.kategori == 'Puisi' or page.dropcap == false %} no-cap{% endif %}">
 {{ content }}
   </div>
-  <footer class="wrap post-f">
+  <footer class="wrap narrow post-f">
     {%- capture teks -%}{{ page.title }} {{ page.url | absolute_url }}{%- endcapture -%}
     <div class="share">
       <span>Bagikan</span>
@@ -29,15 +26,14 @@ layout: default
     </div>
     <div class="author">
       <span class="mono" aria-hidden="true">{{ site.author | slice: 0 }}</span>
-      <div>
-        <h2><a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></h2>
-        {% if site.bio and site.bio != "" %}<p>{{ site.bio | escape }}</p>{% else %}<p>{{ site.tagline | escape }}</p>{% endif %}
-      </div>
+      <span class="lbl">Penulis</span>
+      <h2><a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></h2>
+      {% if site.bio and site.bio != "" %}<p>{{ site.bio | escape }}</p>{% else %}<p>{{ site.tagline | escape }}</p>{% endif %}
     </div>
     {% if page.previous or page.next %}
     <nav class="pn" aria-label="Tulisan lain">
-      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>Lebih baru</span>{{ page.next.title | escape }}</a>{% endif %}
-      {% if page.previous %}<a class="lama" href="{{ page.previous.url | relative_url }}"><span>Lebih lama</span>{{ page.previous.title | escape }}</a>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>Lebih baru</span><b>{{ page.next.title | escape }}</b></a>{% endif %}
+      {% if page.previous %}<a class="lama" href="{{ page.previous.url | relative_url }}"><span>Lebih lama</span><b>{{ page.previous.title | escape }}</b></a>{% endif %}
     </nav>
     {% endif %}
   </footer>

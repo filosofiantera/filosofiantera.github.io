@@ -7,6 +7,7 @@ body_class: home
 <section class="wrap lead lead-empty">
   <span class="lead-art"><span class="art art-lg" data-seed="{{ site.title | escape }}" data-k=""></span></span>
   <div class="lead-txt">
+    <p class="meta"><span>Segera terbit</span></p>
     <h2 class="lead-t">Tulisan pertama sedang disiapkan.</h2>
     <p class="lead-x">{{ site.description | escape }} Mampir lagi sebentar lagi.</p>
   </div>
@@ -17,15 +18,15 @@ body_class: home
 <section class="wrap lead">
   <a class="lead-art" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true"><span class="art art-lg" data-seed="{{ lead.title | escape }}" data-k="{{ lead.kategori | escape }}"{% include warna.html k=lead.kategori %}></span></a>
   <div class="lead-txt">
+    <p class="meta">{% if lead.kategori %}<a class="kat" href="{{ '/arsip/' | relative_url }}#{{ lead.kategori | slugify }}">{{ lead.kategori | escape }}</a>{% endif %}<time datetime="{{ lead.date | date_to_xmlschema }}">{% include tanggal.html d=lead.date %}</time><span>{{ lk | divided_by: 200 | at_least: 1 }} menit baca</span></p>
     <h2 class="lead-t"><a href="{{ lead.url | relative_url }}">{{ lead.title | escape }}</a></h2>
     <p class="lead-x">{{ lead.ringkasan | default: lead.excerpt | strip_html | truncatewords: 46 }}</p>
-    <p class="meta">{% if lead.kategori %}<a class="kat" href="{{ '/arsip/' | relative_url }}#{{ lead.kategori | slugify }}">{{ lead.kategori | escape }}</a>{% endif %}<time datetime="{{ lead.date | date_to_xmlschema }}">{% include tanggal.html d=lead.date %}</time><span>{{ lk | divided_by: 200 | at_least: 1 }} menit baca</span></p>
     <a class="more" href="{{ lead.url | relative_url }}">Baca tulisan</a>
   </div>
 </section>
 {%- if posts.size > 1 -%}
 <section class="wrap latest" aria-labelledby="h-latest">
-  <div class="sec-h"><h2 id="h-latest">Tulisan lainnya</h2><a href="{{ '/arsip/' | relative_url }}">Lihat semua di arsip</a></div>
+  <div class="sec-h">{% include orn.html %}<h2 id="h-latest">Tulisan lainnya</h2><a href="{{ '/arsip/' | relative_url }}">Lihat semua di arsip</a></div>
   <div class="grid">
   {%- for p in posts offset: 1 limit: 9 -%}
   {% include kartu.html p=p %}
@@ -36,11 +37,11 @@ body_class: home
 {%- assign kats = site.posts | map: "kategori" | compact | uniq | sort -%}
 {%- if kats.size > 0 -%}
 <section class="wrap rubrik" aria-labelledby="h-rubrik">
-  <div class="sec-h"><h2 id="h-rubrik">Rubrik</h2></div>
+  <div class="sec-h">{% include orn.html %}<h2 id="h-rubrik">Rubrik</h2></div>
   <ul>
   {%- for k in kats -%}
   {%- assign n = site.posts | where: "kategori", k | size -%}
-  <li><a href="{{ '/arsip/' | relative_url }}#{{ k | slugify }}"><span>{{ k | escape }}</span><b>{{ n }} tulisan</b></a></li>
+  <li><a href="{{ '/arsip/' | relative_url }}#{{ k | slugify }}">{{ k | escape }}<b>{{ n }}<span class="sr"> tulisan</span></b></a></li>
   {%- endfor -%}
   </ul>
 </section>
