@@ -20,6 +20,8 @@ social:                               # akun resmi yang terhubung dengan web ini
   name: filosofiantera
   links:
     - https://www.instagram.com/meditasiaf/
+webmaster_verifications:              # bukti kepemilikan untuk Google Search Console (jangan dihapus)
+  google: "T5hUB-glBm9w4p2ej7Ft1-szxBZMmP8DSfJxub0igwc"
 lang: id
 timezone: Asia/Jakarta
 permalink: /:year/:title/
