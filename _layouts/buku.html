@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- assign babs = site.bab | where: "buku", page.slug | sort: "bab" -%}
+{%- assign kata_buku = 0 -%}
+{%- for c in babs -%}{%- assign kc = c.content | strip_html | number_of_words -%}{%- assign kata_buku = kata_buku | plus: kc -%}{%- endfor -%}
+<article class="wrap vol">
+  <div class="buku-cover">{% include sampul.html judul=page.title slug=page.slug besar=true %}</div>
+  <div class="buku-txt">
+    <p class="meta"><span class="kat">{{ page.status | default: "Sedang ditulis" }}</span><span>{{ babs.size }} bab</span>{% if kata_buku > 0 %}<span>{{ kata_buku | divided_by: 200 | at_least: 1 }} menit baca</span>{% endif %}</p>
+    <h1 class="buku-t">{{ page.title | escape }}</h1>
+    <p class="buku-a">oleh {{ site.author | escape }}</p>
+    {% if page.ringkasan %}<p class="buku-dek">{{ page.ringkasan | escape }}</p>{% endif %}
+    <div class="prose no-cap buku-sinopsis">
+{{ content }}
+    </div>
+    {% if babs.size > 0 %}<a class="more" href="{{ babs.first.url | relative_url }}">Mulai membaca</a>{% endif %}
+  </div>
+</article>
+<section class="wrap narrow daftar-isi" id="daftar-isi" aria-labelledby="h-isi">
+  <div class="sec-h">{% include orn.html %}<h2 id="h-isi">Daftar isi</h2></div>
+  {%- if babs.size == 0 %}
+  <p class="page-x">Bab pertama sedang ditulis.</p>
+  {%- else %}
+  <ol class="toc">
+  {%- for c in babs -%}
+  {%- assign cw = c.content | strip_html | number_of_words -%}
+  <li><a href="{{ c.url | relative_url }}"><span class="toc-n">{% if c.label and c.label != "" %}<i aria-hidden="true"></i>{% else %}{% include romawi.html n=c.bab %}{% endif %}</span><span class="toc-t">{% unless c.label and c.label == c.title %}<small>{% include babnama.html c=c %}</small>{% endunless %}{{ c.title | escape }}</span><span class="toc-m">{{ cw | divided_by: 200 | at_least: 1 }} menit</span></a></li>
+  {%- endfor -%}
+  </ol>
+  {%- if page.status == "Selesai" %}<p class="tamat-isi">Tamat</p>{% endif -%}
+  {%- endif %}
+</section>

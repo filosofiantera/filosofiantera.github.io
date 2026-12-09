@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- assign babs = site.bab | where: "buku", page.buku | sort: "bab" -%}
+{%- assign bk = site.buku | where: "slug", page.buku | first -%}
+{%- assign bi = -1 -%}
+{%- for c in babs -%}{%- if c.url == page.url -%}{%- assign bi = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign sebelum = false -%}{%- assign sesudah = false -%}
+{%- if bi > 0 -%}{%- assign i_seb = bi | minus: 1 -%}{%- assign sebelum = babs[i_seb] -%}{%- endif -%}
+{%- if bi >= 0 -%}{%- assign i_ses = bi | plus: 1 -%}{%- if i_ses < babs.size -%}{%- assign sesudah = babs[i_ses] -%}{%- endif -%}{%- endif -%}
+{%- assign kata = content | strip_html | number_of_words -%}
+{%- assign menit = kata | divided_by: 200 | at_least: 1 -%}
+<div class="progress" aria-hidden="true"><span></span></div>
+<article class="post bab">
+  <header class="wrap post-h">
+    {% if bk %}<p class="meta kicker"><a class="kat" href="{{ bk.url | relative_url }}">{{ bk.title | escape }}</a></p>{% endif %}
+    <p class="bab-no">{% include babnama.html c=page %}</p>
+    <h1 class="post-t">{{ page.title | escape }}</h1>
+    {% include orn.html %}
+    <p class="meta byline"><span>Oleh <a href="{{ '/tentang/' | relative_url }}">{{ site.author | escape }}</a></span><span>{{ menit }} menit baca</span>{% if bi >= 0 %}<span>Bagian {{ bi | plus: 1 }} dari {{ babs.size }}</span>{% endif %}</p>
+  </header>
+  <div class="wrap narrow prose bab-isi{% if page.dropcap == false %} no-cap{% endif %}">
+{{ content }}
+  </div>
+  <footer class="wrap narrow post-f">
+    <nav class="bab-nav" aria-label="Bab lain">
+      {% if sebelum %}<a class="prev" href="{{ sebelum.url | relative_url }}"><span>{% include babnama.html c=sebelum %}</span><b>{{ sebelum.title | escape }}</b></a>{% else %}<span class="ujung"></span>{% endif %}
+      {% if bk %}<a class="isi" href="{{ bk.url | relative_url }}#daftar-isi">Daftar isi</a>{% endif %}
+      {% if sesudah %}<a class="next" href="{{ sesudah.url | relative_url }}"><span>{% include babnama.html c=sesudah %}</span><b>{{ sesudah.title | escape }}</b></a>{% elsif bk.status == "Selesai" %}<span class="ujung tamat">Tamat</span>{% else %}<span class="ujung tamat">Bab berikutnya sedang ditulis</span>{% endif %}
+    </nav>
+    {%- capture teks -%}{{ page.title }} {{ page.url | absolute_url }}{%- endcapture -%}
+    <div class="share">
+      <span>Bagikan</span>
+      <a href="https://wa.me/?text={{ teks | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://x.com/intent/post?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">X</a>
+      <button type="button" data-copy>Salin tautan</button>
+    </div>
+  </footer>
+</article>

@@ -1,0 +1,4 @@
+{%- comment -%} A cloth-bound volume: generated cover, gold-stamped title, the author at the foot. Colour follows the book's place on the shelf. {%- endcomment -%}
+{%- assign sp_c = "" -%}
+{%- for sp_b in site.buku -%}{%- if sp_b.slug == include.slug -%}{%- assign sp_c = forloop.index -%}{%- endif -%}{%- endfor -%}
+<span class="book{% if include.besar %} book-lg{% endif %}"><span class="art art-book" data-seed="{{ include.judul | escape }}"{% if sp_c != "" %} data-c="{{ sp_c }}"{% endif %}></span><span class="book-t">{{ include.judul | escape }}</span><span class="book-a">{{ site.author | escape }}</span></span>

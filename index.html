@@ -34,6 +34,18 @@ body_class: home
   </div>
 </section>
 {%- endif -%}
+{%- endif -%}
+{%- if site.buku.size > 0 -%}
+<section class="wrap rak-home" aria-labelledby="h-buku">
+  <div class="sec-h">{% include orn.html %}<h2 id="h-buku">Buku</h2><a href="{{ '/buku/' | relative_url }}">Semua buku</a></div>
+  <div class="rak">
+  {%- for b in site.buku limit: 4 -%}
+  {% include kartu-buku.html b=b %}
+  {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{%- if posts.size > 0 -%}
 {%- assign kats = site.posts | map: "kategori" | compact | uniq | sort -%}
 {%- if kats.size > 0 -%}
 <section class="wrap rubrik" aria-labelledby="h-rubrik">

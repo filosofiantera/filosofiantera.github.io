@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="wrap page">
   <header class="page-h"><h1>{{ page.title | escape }}</h1>{% include orn.html %}</header>
-  <div class="page-body{% if page.prose %} prose no-cap{% endif %}">
+  <div class="page-body{% if page.prose %} prose no-cap{% endif %}{% if page.lebar %} page-wide{% endif %}">
 {{ content }}
   </div>
 </article>

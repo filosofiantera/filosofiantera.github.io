@@ -1,0 +1,19 @@
+---
+layout: page
+title: Buku
+permalink: /buku/
+lebar: true
+---
+<p class="page-x">Naskah panjang yang ditulis bab demi bab.</p>
+{%- if site.buku.size == 0 %}
+<div class="rak rak-kosong">
+  <div class="bk"><span class="bk-cover">{% include sampul.html judul="Buku pertama" %}</span><p class="meta"><span class="kat">Sedang ditulis</span></p></div>
+</div>
+<p class="page-x rak-note">Buku pertama sedang disiapkan.</p>
+{%- else %}
+<div class="rak">
+{%- for b in site.buku -%}
+{% include kartu-buku.html b=b %}
+{%- endfor -%}
+</div>
+{%- endif %}

@@ -107,18 +107,34 @@
     }
   ];
 
+  function foilDefs(id, p, w, h) {
+    return '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + w + '" y2="' + h + '">' +
+      '<stop offset="0" stop-color="' + mix(p[1], '#000000', .28) + '"/><stop offset=".42" stop-color="' + mix(p[1], '#ffffff', .42) + '"/>' +
+      '<stop offset=".58" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + mix(p[1], '#000000', .32) + '"/></linearGradient></defs>';
+  }
+  /* a book cover: the motif becomes a round emblem stamped low on the board, with room above for the title */
+  function bookSvg(m, r, p, id, F) {
+    var inner = m(r, F, p[0]).replace(/stroke-width="([\d.]+)"/g, function (s, v) { return 'stroke-width="' + f(v * 2.3) + '"'; });
+    return '<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + foilDefs(id, p, 600, 600) +
+      '<g fill="none" stroke="' + F + '"><circle cx="200" cy="362" r="106" stroke-width="1.4"/><circle cx="200" cy="362" r="112" stroke-width=".6"/>' +
+      '<path d="M146 522H188M212 522H254" stroke-width=".9"/></g><path d="M200 516l6 6-6 6-6-6z" fill="' + F + '"/>' +
+      '<svg x="20" y="242" width="360" height="240" viewBox="0 0 600 400"><defs><clipPath id="c' + id + '"><circle cx="300" cy="200" r="170"/></clipPath></defs>' +
+      '<g clip-path="url(#c' + id + ')" fill="none" stroke="' + F + '" stroke-linecap="round">' + inner + '</g></svg></svg>';
+  }
+
   function paint(el) {
     if (el.firstChild) return;
     var seed = el.getAttribute('data-seed') || '', kat = el.getAttribute('data-k') || '', c = el.getAttribute('data-c');
     var idx = c !== null && c !== '' && !isNaN(+c) ? +c : hash(kat ? kat.toLowerCase() : seed);
     var p = PAL[idx % PAL.length], id = 'foil' + (++uid), F = 'url(#' + id + ')';
-    el.style.setProperty('--pp', p[0]);
-    el.style.setProperty('--i', p[1]);
+    var host = el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('book') ? el.parentNode : el;
+    host.style.setProperty('--pp', p[0]);
+    host.style.setProperty('--i', p[1]);
+    host.style.setProperty('--fd', mix(p[1], '#000000', .3));
+    host.style.setProperty('--fl', mix(p[1], '#ffffff', .45));
     var r = rng(hash(seed) || 7), m = MOTIFS[Math.floor(r() * MOTIFS.length)];
-    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
-      '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="' + H + '">' +
-      '<stop offset="0" stop-color="' + mix(p[1], '#000000', .28) + '"/><stop offset=".42" stop-color="' + mix(p[1], '#ffffff', .42) + '"/>' +
-      '<stop offset=".58" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + mix(p[1], '#000000', .32) + '"/></linearGradient></defs>' +
+    if (el.classList.contains('art-book')) { el.innerHTML = bookSvg(m, r, p, id, F); return; }
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + foilDefs(id, p, W, H) +
       '<g fill="none" stroke="' + F + '" stroke-linecap="round">' + m(r, F, p[0]) + '</g></svg>';
   }
   var arts = document.querySelectorAll('.art[data-seed]');
@@ -170,30 +186,116 @@
     filter();
   }
 
-  /* ---------- Writing helper (/tulis/) ---------- */
-  var form = document.getElementById('tulis');
-  if (form) {
+  /* ---------- Writing desk (/tulis/): a loose piece, a new book, a new chapter ---------- */
+  var desk = document.querySelector('[data-desk]');
+  if (desk) {
     var $ = function (id) { return document.getElementById(id); };
-    var d = new Date(), pad = function (x) { return ('0' + x).slice(-2); };
-    $('t-tgl').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    var repo = desk.getAttribute('data-repo'), br = desk.getAttribute('data-branch') || 'main';
+    var pad = function (x) { x = +x || 0; return x < 10 ? '0' + x : String(x); };
     var slug = function (s) {
-      return (s.normalize ? s.normalize('NFD') : s).replace(/[̀-ͯ]/g, '').toLowerCase()
+      return (s.normalize ? s.normalize('NFD') : s).replace(/[\u0300-\u036f]/g, '').toLowerCase()
         .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') || 'tulisan';
     };
     var q = function (s) { return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; };
-    var name = function () { return ($('t-tgl').value || '') + '-' + slug($('t-judul').value.trim()) + '.md'; };
-    var show = function () { $('t-file').textContent = $('t-judul').value.trim() ? 'File baru: _posts/' + name() : ''; };
-    form.addEventListener('input', show);
-    form.addEventListener('submit', function (e) {
+    var one = function (s) { return String(s || '').trim().replace(/\s+/g, ' '); };
+    var need = function (el, msg, out) { if (el.value.trim()) return false; out.textContent = msg; el.focus(); return true; };
+    var open = function (dir, file, body, out) {
+      if (!repo) { out.textContent = 'Alamat repository belum terbaca. Halaman ini berfungsi setelah web online di GitHub Pages.'; return; }
+      location.href = 'https://github.com/' + repo + '/new/' + encodeURIComponent(br) + '/' + dir + '?filename=' + encodeURIComponent(file) + '&value=' + encodeURIComponent(body);
+    };
+
+    /* tabs follow the address (#tulisan, #buku, #bab) so each can be bookmarked */
+    var tabs = desk.querySelectorAll('[data-tab]'), panes = desk.querySelectorAll('[data-pane]');
+    var showTab = function () {
+      var k = location.hash.slice(1), ok = false, i;
+      for (i = 0; i < panes.length; i++) if (panes[i].getAttribute('data-pane') === k) ok = true;
+      if (!ok) k = 'tulisan';
+      for (i = 0; i < panes.length; i++) panes[i].hidden = panes[i].getAttribute('data-pane') !== k;
+      for (i = 0; i < tabs.length; i++) { if (tabs[i].getAttribute('data-tab') === k) tabs[i].setAttribute('aria-current', 'true'); else tabs[i].removeAttribute('aria-current'); }
+    };
+    addEventListener('hashchange', showTab);
+    showTab();
+
+    /* 1. loose piece -> _posts/YYYY-MM-DD-judul.md */
+    var now = new Date();
+    $('t-tgl').value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    var postName = function () { return ($('t-tgl').value || '') + '-' + slug($('t-judul').value.trim()) + '.md'; };
+    $('tulis').addEventListener('input', function () { $('t-file').textContent = $('t-judul').value.trim() ? 'File baru: _posts/' + postName() : ''; });
+    $('tulis').addEventListener('submit', function (e) {
       e.preventDefault();
-      var t = $('t-judul').value.trim(), kat = $('t-kat').value.trim(), ring = $('t-ring').value.trim().replace(/\s+/g, ' ');
-      if (!t) { $('t-file').textContent = 'Judulnya belum diisi.'; $('t-judul').focus(); return; }
-      if (!$('t-tgl').value) { $('t-file').textContent = 'Tanggalnya belum diisi.'; $('t-tgl').focus(); return; }
-      var repo = form.getAttribute('data-repo'), br = form.getAttribute('data-branch') || 'main';
-      if (!repo) { $('t-file').textContent = 'Alamat repository belum terbaca. Halaman ini berfungsi setelah web online di GitHub Pages.'; return; }
-      var body = '---\ntitle: ' + q(t) + '\n' + (kat ? 'kategori: ' + q(kat) + '\n' : '') + (ring ? 'ringkasan: ' + q(ring) + '\n' : '') +
-        '---\n\nTulis isi tulisanmu di sini. Baris kosong memisahkan paragraf.\n';
-      location.href = 'https://github.com/' + repo + '/new/' + encodeURIComponent(br) + '/_posts?filename=' + encodeURIComponent(name()) + '&value=' + encodeURIComponent(body);
+      var out = $('t-file');
+      if (need($('t-judul'), 'Judulnya belum diisi.', out) || need($('t-tgl'), 'Tanggalnya belum diisi.', out)) return;
+      var kat = one($('t-kat').value), ring = one($('t-ring').value);
+      open('_posts', postName(), '---\ntitle: ' + q(one($('t-judul').value)) + '\n' + (kat ? 'kategori: ' + q(kat) + '\n' : '') + (ring ? 'ringkasan: ' + q(ring) + '\n' : '') +
+        '---\n\nTulis isi tulisanmu di sini. Baris kosong memisahkan paragraf.\n', out);
+    });
+
+    /* 2. new book -> _buku/judul-buku.md (the body is the synopsis) */
+    var bookName = function () { return slug($('k-judul').value.trim()) + '.md'; };
+    $('f-buku').addEventListener('input', function () { $('k-file').textContent = $('k-judul').value.trim() ? 'File baru: _buku/' + bookName() : ''; });
+    $('f-buku').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var out = $('k-file');
+      if (need($('k-judul'), 'Judul bukunya belum diisi.', out)) return;
+      var ring = one($('k-ring').value), sin = $('k-sinopsis').value.trim();
+      open('_buku', bookName(), '---\ntitle: ' + q(one($('k-judul').value)) + '\n' + (ring ? 'ringkasan: ' + q(ring) + '\n' : '') + 'status: ' + q($('k-status').value) +
+        '\n---\n\n' + (sin || 'Tulis sinopsis bukumu di sini. Baris kosong memisahkan paragraf.') + '\n', out);
+    });
+
+    /* 3. new chapter -> _bab/<buku>/NN-judul-bab.md, numbered after the book's current last part */
+    var books = [];
+    try { books = JSON.parse($('data-buku').textContent) || []; } catch (err) { books = []; }
+    var bSel = $('b-buku'), bJenis = $('b-jenis'), bNo = $('b-no'), bJudul = $('b-judul'), list = $('b-susun');
+    var current = function () { for (var i = 0; i < books.length; i++) if (books[i].slug === bSel.value) return books[i]; return null; };
+    var nextNo = function (b) { var m = 0; for (var i = 0; i < b.bab.length; i++) m = Math.max(m, +b.bab[i].n || 0); return m + 1; };
+    var roman = function (n) {
+      var v = [50, 40, 10, 9, 5, 4, 1], s = ['L', 'XL', 'X', 'IX', 'V', 'IV', 'I'], o = '';
+      if (n < 1 || n > 50) return String(n);
+      for (var i = 0; i < v.length; i++) while (n >= v[i]) { o += s[i]; n -= v[i]; }
+      return o;
+    };
+    var chName = function () { return pad(bNo.value) + '-' + slug(bJudul.value.trim() || bJenis.value.toLowerCase()) + '.md'; };
+    var showName = function () { $('b-file').textContent = bSel.value ? 'File baru: _bab/' + bSel.value + '/' + chName() : ''; };
+    var item = function (mark, label, title, cls) {
+      var li = document.createElement('li'), sp = document.createElement('span'), dv = document.createElement('div'), b = document.createElement('b');
+      if (cls) li.className = cls;
+      sp.textContent = mark; b.textContent = label; dv.appendChild(b); dv.appendChild(document.createTextNode(title));
+      li.appendChild(sp); li.appendChild(dv); list.appendChild(li);
+    };
+    var draw = function (renumber) {
+      var b = current();
+      list.innerHTML = '';
+      if (!b) { list.parentNode.hidden = true; return; }
+      list.parentNode.hidden = false;
+      for (var i = 0; i < b.bab.length; i++) {
+        var c = b.bab[i];
+        item(c.label ? '\u25C6' : roman(+c.n), c.label || 'Bab ' + roman(+c.n), c.title);
+      }
+      if (renumber) bNo.value = bJenis.value === 'Prakata' ? 0 : nextNo(b);
+      var n = +bNo.value || 0;
+      item(bJenis.value === 'Bab' ? roman(n) : '\u25C6', (bJenis.value === 'Bab' ? 'Bab ' + roman(n) : bJenis.value) + ' \u00B7 baru', bJudul.value.trim() || 'Judul bab', 'baru');
+      showName();
+    };
+    if (bSel && books.length) {
+      bSel.addEventListener('change', function () { draw(true); });
+      bJenis.addEventListener('change', function () {
+        var t = bJudul.value.trim();
+        if (!t || t === 'Prakata' || t === 'Epilog') bJudul.value = bJenis.value === 'Bab' ? '' : bJenis.value;
+        draw(true);
+      });
+      bNo.addEventListener('input', function () { draw(false); });
+      bJudul.addEventListener('input', function () { draw(false); });
+      draw(true);
+    } else if (list) { list.parentNode.hidden = true; }
+    $('f-bab').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var out = $('b-file');
+      if (!books.length || !bSel.value) { out.textContent = 'Buat bukunya dulu di tab Buku baru.'; return; }
+      if (need(bJudul, 'Judul babnya belum diisi.', out)) return;
+      if (bNo.value === '' || isNaN(+bNo.value) || +bNo.value < 0) { out.textContent = 'Nomor urutnya belum benar.'; bNo.focus(); return; }
+      var label = bJenis.value === 'Bab' ? '' : bJenis.value;
+      open('_bab/' + bSel.value, chName(), '---\ntitle: ' + q(one(bJudul.value)) + '\nbuku: ' + q(bSel.value) + '\nbab: ' + Math.round(+bNo.value) + '\n' + (label ? 'label: ' + q(label) + '\n' : '') +
+        '---\n\nTulis isi bab di sini. Baris kosong memisahkan paragraf.\n', out);
     });
   }
 })();

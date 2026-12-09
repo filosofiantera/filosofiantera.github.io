@@ -1,0 +1,4 @@
+{%- assign rm_list = "I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII,XIII,XIV,XV,XVI,XVII,XVIII,XIX,XX,XXI,XXII,XXIII,XXIV,XXV,XXVI,XXVII,XXVIII,XXIX,XXX,XXXI,XXXII,XXXIII,XXXIV,XXXV,XXXVI,XXXVII,XXXVIII,XXXIX,XL,XLI,XLII,XLIII,XLIV,XLV,XLVI,XLVII,XLVIII,XLIX,L" | split: "," -%}
+{%- assign rm_n = include.n | plus: 0 -%}
+{%- assign rm_i = rm_n | minus: 1 -%}
+{%- if rm_n > 0 and rm_n <= 50 -%}{{ rm_list[rm_i] }}{%- else -%}{{ rm_n }}{%- endif -%}

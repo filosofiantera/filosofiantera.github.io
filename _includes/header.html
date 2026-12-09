@@ -4,6 +4,7 @@
     {% if page.body_class == 'home' and site.tagline %}<p class="tagline">{{ site.tagline | escape }}</p>{% endif %}
     <nav class="nav" aria-label="Menu utama">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Beranda</a>
+      <a href="{{ '/buku/' | relative_url }}"{% if page.url contains '/buku/' %} aria-current="page"{% endif %}>Buku</a>
       <a href="{{ '/arsip/' | relative_url }}"{% if page.url == '/arsip/' %} aria-current="page"{% endif %}>Arsip</a>
       <a href="{{ '/tentang/' | relative_url }}"{% if page.url == '/tentang/' %} aria-current="page"{% endif %}>Tentang</a>
     </nav>

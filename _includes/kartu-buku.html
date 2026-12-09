@@ -1,0 +1,7 @@
+{%- assign kb_bab = site.bab | where: "buku", include.b.slug -%}
+<article class="bk">
+  <a class="bk-cover" href="{{ include.b.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include sampul.html judul=include.b.title slug=include.b.slug %}</a>
+  <p class="meta"><span class="kat">{{ include.b.status | default: "Sedang ditulis" }}</span><span>{{ kb_bab.size }} bab</span></p>
+  <h3 class="card-t"><a href="{{ include.b.url | relative_url }}">{{ include.b.title | escape }}</a></h3>
+  {% if include.b.ringkasan %}<p class="card-x">{{ include.b.ringkasan | escape }}</p>{% endif %}
+</article>

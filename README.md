@@ -55,7 +55,38 @@ Rubrik `Puisi` otomatis tidak memakai huruf awal besar.
 **Ubah atau hapus tulisan:** buka file-nya di folder `_posts`, klik ikon pensil untuk mengubah,
 atau menu titik tiga lalu **Delete file** untuk menghapus.
 
-## 4. Nanti kalau mau domain sendiri (berbayar)
+## 4. Menulis buku
+
+Menu **Buku** berisi naskah panjang yang dibaca bab demi bab. Setiap buku punya sampul, sinopsis, dan daftar isi yang tersusun sendiri.
+
+**Cara termudah:** buka `alamatwebmu/tulis/`, pilih tab:
+
+- **Buku baru**: isi judul, ringkasan satu kalimat, status, dan sinopsis. Tersimpan di folder `_buku`.
+- **Bab baru**: pilih bukunya, jenis (Bab, Prakata, atau Epilog), dan judul bab. Nomor urut terisi otomatis. Tersimpan di folder `_bab/nama-buku/`.
+
+**Susunan sebuah buku:**
+
+1. Buku: judul, ringkasan, sinopsis.
+2. Prakata (opsional): nomor `0`, tampil paling atas.
+3. Bab-bab: nomor `1`, `2`, `3`, dan seterusnya, tampil sebagai Bab I, II, III.
+4. Epilog (opsional): nomor setelah bab terakhir.
+5. Tamat: ubah `status` di file buku menjadi `"Selesai"`.
+
+**Format file bab** (contoh `_bab/rumah-di-ujung-hujan/01-atap-yang-bocor.md`):
+
+```
+---
+title: "Atap yang bocor"
+buku: "rumah-di-ujung-hujan"
+bab: 1
+---
+
+Isi bab di sini.
+```
+
+`buku` harus sama dengan nama file bukunya (tanpa `.md`). Untuk Prakata atau Epilog, tambahkan baris `label: "Prakata"` atau `label: "Epilog"`. Bab yang belum siap dibaca: tambahkan `published: false`.
+
+## 5. Nanti kalau mau domain sendiri (berbayar)
 
 Beli domain (misalnya `.com` atau `.my.id`), lalu di **Settings**, **Pages**, isi **Custom domain**
 dan ikuti petunjuk DNS dari GitHub. Web ini tidak perlu diubah.

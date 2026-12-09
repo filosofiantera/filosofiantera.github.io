@@ -28,9 +28,26 @@ plugins:
   - jekyll-sitemap
 exclude:
   - README.md
+collections:                          # buku dan bab-babnya
+  buku:
+    output: true
+    permalink: /buku/:name/
+  bab:
+    output: true
+    permalink: /buku/:path/
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+  - scope:
+      path: ""
+      type: buku
+    values:
+      layout: buku
+  - scope:
+      path: ""
+      type: bab
+    values:
+      layout: bab

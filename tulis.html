@@ -1,12 +1,21 @@
 ---
 layout: page
-title: Tulis
+title: Meja tulis
 permalink: /tulis/
 noindex: true
 sitemap: false
 ---
-<p class="page-x">Alat bantu menulis untukmu. Isi judulnya, lalu kamu dibawa ke editor GitHub dengan format yang sudah siap. Hanya akun pemilik web yang bisa menyimpan tulisan.</p>
-<form class="tulis" id="tulis" data-repo="{{ site.github.repository_nwo }}" data-branch="{{ site.github.source.branch | default: 'main' }}" novalidate>
+{%- assign branch = site.github.source.branch | default: 'main' -%}
+<div class="desk" data-desk data-repo="{{ site.github.repository_nwo }}" data-branch="{{ branch }}">
+<p class="page-x">Ruang kerja penulis. Pilih yang mau dibuat, isi seperlunya, lalu kamu dibawa ke editor GitHub dengan format yang sudah siap. Hanya akun pemilik web yang bisa menyimpannya.</p>
+<nav class="chips" aria-label="Jenis tulisan">
+  <a href="#tulisan" data-tab="tulisan">Tulisan lepas</a>
+  <a href="#buku" data-tab="buku">Buku baru</a>
+  <a href="#bab" data-tab="bab">Bab baru</a>
+</nav>
+
+<section data-pane="tulisan">
+<form class="tulis" id="tulis" novalidate>
   <label for="t-judul">Judul<input id="t-judul" autocomplete="off" maxlength="160"></label>
   <div class="two">
     <label for="t-kat">Rubrik<input id="t-kat" list="t-kats" maxlength="40" placeholder="Esai, Cerpen, Puisi" autocomplete="off"></label>
@@ -16,18 +25,52 @@ sitemap: false
   <label for="t-ring">Ringkasan <span>opsional, 1-2 kalimat yang tampil di bawah judul</span><textarea id="t-ring" rows="2" maxlength="300"></textarea></label>
   <div class="tulis-go"><button type="submit" class="btn">Buka editor di GitHub</button><p class="hint" id="t-file" role="status"></p></div>
 </form>
-<div class="howto">
-  <h2>Setelah editor terbuka</h2>
-  <ol>
-    <li>Tulis isi tulisanmu di bawah garis <code>---</code> yang kedua. Bagian di atasnya jangan dihapus.</li>
-    <li>Klik <b>Preview</b> kalau mau lihat hasilnya dulu.</li>
-    <li>Klik <b>Commit changes</b>. Tulisan tampil di web dalam 1-2 menit.</li>
+</section>
+
+<section data-pane="buku" hidden>
+<form class="tulis" id="f-buku" novalidate>
+  <label for="k-judul">Judul buku<input id="k-judul" autocomplete="off" maxlength="120"></label>
+  <div class="two">
+    <label for="k-ring">Ringkasan <span>satu kalimat untuk rak buku</span><input id="k-ring" autocomplete="off" maxlength="200"></label>
+    <label for="k-status">Status<select id="k-status"><option>Sedang ditulis</option><option>Selesai</option></select></label>
+  </div>
+  <label for="k-sinopsis">Sinopsis <span>opsional, bisa diisi nanti di editor</span><textarea id="k-sinopsis" rows="5"></textarea></label>
+  <div class="tulis-go"><button type="submit" class="btn">Buka editor di GitHub</button><p class="hint" id="k-file" role="status"></p></div>
+</form>
+</section>
+
+<section data-pane="bab" hidden>
+<form class="tulis" id="f-bab" novalidate>
+  {%- if site.buku.size == 0 %}
+  <p class="hint">Belum ada buku. Buat dulu lewat tab <a href="#buku">Buku baru</a>; setelah tersimpan dan web diperbarui (1-2 menit), bukunya muncul di sini.</p>
+  {%- endif %}
+  <label for="b-buku">Buku<select id="b-buku"{% if site.buku.size == 0 %} disabled{% endif %}>{% for b in site.buku %}<option value="{{ b.slug }}">{{ b.title | escape }}</option>{% endfor %}</select></label>
+  <div class="two three">
+    <label for="b-jenis">Jenis<select id="b-jenis"><option>Bab</option><option>Prakata</option><option>Epilog</option></select></label>
+    <label for="b-no">Nomor urut<input id="b-no" type="number" min="0" max="999" inputmode="numeric"></label>
+  </div>
+  <label for="b-judul">Judul bab<input id="b-judul" autocomplete="off" maxlength="160"></label>
+  <div class="susun-wrap"><p class="susun-h">Susunan buku ini sekarang</p><ol class="susun" id="b-susun"></ol></div>
+  <div class="tulis-go"><button type="submit" class="btn">Buka editor di GitHub</button><p class="hint" id="b-file" role="status"></p></div>
+</form>
+</section>
+<script type="application/json" id="data-buku">[{% for b in site.buku %}{% assign bb = site.bab | where: "buku", b.slug | sort: "bab" %}{"slug":{{ b.slug | jsonify }},"title":{{ b.title | jsonify | replace: "</", "<\/" }},"bab":[{% for c in bb %}{"n":{{ c.bab | default: 0 | jsonify }},"label":{{ c.label | default: "" | jsonify | replace: "</", "<\/" }},"title":{{ c.title | jsonify | replace: "</", "<\/" }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</div>
+
+<div class="howto komposisi">
+  <h2>Komposisi sebuah buku</h2>
+  <ol class="susun susun-pandu">
+    <li><span>01</span><div><b>Buku</b>Judul, satu kalimat ringkasan, dan sinopsis. Dibuat sekali lewat tab <em>Buku baru</em>. Status awalnya <em>Sedang ditulis</em>.</div></li>
+    <li><span>02</span><div><b>Prakata</b> <i>opsional</i>Pembuka sebelum bab pertama. Pilih jenis <em>Prakata</em> di tab <em>Bab baru</em>; nomornya 0 supaya tampil paling atas.</div></li>
+    <li><span>03</span><div><b>Bab-bab</b>Tulis satu per satu. Nomor urut terisi otomatis dan tampil di daftar isi sebagai Bab I, II, III, dan seterusnya.</div></li>
+    <li><span>04</span><div><b>Epilog</b> <i>opsional</i>Penutup setelah bab terakhir. Pilih jenis <em>Epilog</em>; nomornya otomatis setelah bab terakhir.</div></li>
+    <li><span>05</span><div><b>Tamat</b>Setelah semua bab selesai, buka file bukunya di folder <code>_buku</code> dan ubah <code>status</code> menjadi <code>"Selesai"</code>.</div></li>
   </ol>
-  <h2>Format</h2>
+  <h2>Tips</h2>
   <ul>
-    <li>Baris kosong memisahkan paragraf. Baris baru tetap jadi baris baru, jadi bait puisi aman.</li>
-    <li><code>**tebal**</code>, <code>*miring*</code>, <code>## Subjudul</code>, <code>&gt; kutipan</code>, dan <code>***</code> di baris sendiri untuk jeda adegan.</li>
-    <li>Tanggal di masa depan tidak langsung tampil.</li>
+    <li>Urutan daftar isi mengikuti angka <code>bab</code>. Untuk menyisipkan bab, ubah angkanya di bagian atas file.</li>
+    <li>Bab yang belum siap dibaca: tambahkan baris <code>published: false</code> di bagian atas file. Hapus barisnya kalau sudah siap.</li>
+    <li>Format sama dengan tulisan lepas: baris kosong memisahkan paragraf, <code>## Subjudul</code>, <code>&gt; kutipan</code>, dan <code>***</code> untuk jeda adegan.</li>
   </ul>
-  {% if site.github.repository_nwo %}<p><a class="more" href="https://github.com/{{ site.github.repository_nwo }}/tree/{{ site.github.source.branch | default: 'main' }}/_posts">Ubah atau hapus tulisan lama</a></p>{% endif %}
+  {% if site.github.repository_nwo %}<p><a class="more" href="https://github.com/{{ site.github.repository_nwo }}/tree/{{ branch }}">Ubah atau hapus file di GitHub</a></p>{% endif %}
 </div>
