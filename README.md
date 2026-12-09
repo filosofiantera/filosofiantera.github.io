@@ -27,7 +27,19 @@ Klik **Commit changes**. Web berubah dalam 1-2 menit.
 Bio, email, Instagram, X, dan cerita tentang dirimu diisi lewat panel admin (bagian 3):
 **Halaman dan profil**, lalu **Profil** atau **Halaman Tentang**.
 
-## 3. Panel admin (cara paling mudah)
+## 3. Meja Tulis (cara paling mudah, tanpa GitHub)
+
+Buka `https://filosofiantera.github.io/meja/` (simpan sebagai bookmark, atau di HP: menu browser, **Tambahkan ke layar utama**). Halaman ini terbuka dengan akun Google pemilik web, jadi tidak perlu masuk GitHub. Orang lain yang membukanya ditolak oleh Google.
+
+Di Meja Tulis kamu bisa menulis, mengubah, dan menghapus tulisan, menyimpan draf, membuat buku dan bab, menyisipkan gambar, dan melihat pratinjau. Setelah **Terbitkan**, Meja Tulis memberi tahu saat tulisannya sudah tayang (biasanya 1-2 menit). Yang sedang diketik tersimpan di perangkat sampai dikirim, jadi tidak hilang kalau sinyal putus.
+
+Pertama kali dibuka, Meja Tulis minta satu kunci GitHub (sekali saja; langkahnya ada di layar). Kalau suatu hari kuncinya ditolak atau kedaluwarsa, buka **Pengaturan** di Meja Tulis lalu **Ganti kunci**.
+
+Format menulis: baris baru tetap baris baru (aman untuk puisi), baris kosong memisahkan paragraf atau bait, tombol **B**/**I** untuk tebal/miring, **Subjudul**, **Kutipan**, dan **Jeda** (tiga bintang pemisah adegan).
+
+Kode Meja Tulis (Google Apps Script) ada di PC ini: `C:Userssayonsitesmeja-tulis`.
+
+## 3b. Panel admin (untuk Instagram, profil, dan halaman Tentang)
 
 Buka `https://filosofiantera.github.io/admin/` dan simpan sebagai bookmark. Di sana kamu bisa menambah, mengubah, dan menghapus tulisan, buku, bab, unggahan Instagram, halaman Tentang, dan profil lewat form biasa. Setiap kali kamu klik **Save**, web berubah sendiri dalam 1-2 menit.
 
